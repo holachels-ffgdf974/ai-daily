@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 日报 · 2026年11月28日</title>
+<title>AI 日报 · 2026年11月29日</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -12,626 +12,506 @@
     background: #fafaf8;
     color: #1a1a1a;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 16px;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap {
+  .container {
     max-width: 680px;
     margin: 0 auto;
-    padding: 64px 24px 80px;
+    padding: 64px 32px 80px;
   }
-  .masthead {
+  header.masthead {
     text-align: center;
     margin-bottom: 56px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #e8e8e4;
   }
   .masthead .date {
-    font-size: 13px;
-    letter-spacing: 0.18em;
+    font-size: 14px;
+    letter-spacing: 0.12em;
     color: #6b6b6b;
     text-transform: uppercase;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .masthead h1 {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 44px;
-    font-weight: 400;
+    font-size: 52px;
+    font-weight: normal;
+    margin: 0 0 20px;
     letter-spacing: 0.02em;
-    margin: 0 0 18px;
-    color: #1a1a1a;
   }
-  .masthead .rule {
+  .masthead h1::after {
+    content: "";
+    display: block;
     width: 56px;
     height: 2px;
     background: #8b5e3c;
-    margin: 0 auto 20px;
+    margin: 20px auto 0;
   }
   .masthead .summary {
     font-size: 14px;
     color: #6b6b6b;
+    margin-top: 20px;
   }
   .card {
     background: #ffffff;
     border: 1px solid #e8e8e4;
     border-radius: 8px;
-    padding: 32px 30px;
+    padding: 32px;
     margin-bottom: 28px;
   }
   .builder-head {
     margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e8e8e4;
   }
   .builder-name {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: Georgia, serif;
     font-size: 22px;
-    font-weight: 400;
     margin: 0 0 4px;
   }
   .builder-handle {
     font-size: 14px;
-    color: #2c6bae;
-    text-decoration: none;
+    color: #8b5e3c;
+    margin-bottom: 8px;
   }
   .builder-bio {
-    font-size: 13.5px;
+    font-size: 13px;
     color: #6b6b6b;
-    margin-top: 8px;
     line-height: 1.6;
   }
   .tweet {
+    margin-bottom: 28px;
+    padding-left: 18px;
     border-left: 3px solid #e8e0d0;
     background: #fdfdfb;
-    padding: 18px 20px;
-    margin-bottom: 18px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    padding-right: 16px;
     border-radius: 0 6px 6px 0;
   }
   .tweet:last-child { margin-bottom: 0; }
   .tweet .en {
     font-size: 15px;
     color: #1a1a1a;
-    margin: 0 0 10px;
+    margin-bottom: 10px;
     white-space: pre-wrap;
   }
   .tweet .zh {
     font-size: 15px;
-    color: #444;
-    margin: 0 0 12px;
+    color: #4a4a4a;
+    margin-bottom: 10px;
     white-space: pre-wrap;
   }
-  .tweet .src {
-    font-size: 12.5px;
-    color: #6b6b6b;
+  .tweet .link {
+    font-size: 12px;
   }
-  .tweet .src a {
+  .tweet .link a {
     color: #2c6bae;
     text-decoration: none;
   }
-  .tweet .src a:hover { text-decoration: underline; }
+  .tweet .link a:hover { text-decoration: underline; }
   .section-title {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 26px;
-    font-weight: 400;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
     margin: 56px 0 24px;
     padding-bottom: 12px;
-    border-bottom: 1px solid #e8e8e4;
+    border-bottom: 2px solid #8b5e3c;
   }
-  .podcast-url {
+  .podcast-title {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin: 0 0 6px;
+  }
+  .podcast-meta {
     font-size: 13px;
+    color: #6b6b6b;
     margin-bottom: 20px;
   }
-  .podcast-url a { color: #2c6bae; text-decoration: none; }
-  .podcast-url a:hover { text-decoration: underline; }
-  .point {
+  .podcast-meta a {
+    color: #2c6bae;
+    text-decoration: none;
+  }
+  .points { list-style: none; padding: 0; margin: 0; }
+  .points li {
+    margin-bottom: 20px;
+    padding-left: 18px;
     border-left: 3px solid #e8e0d0;
     background: #fdfdfb;
-    padding: 16px 20px;
-    margin-bottom: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-right: 16px;
     border-radius: 0 6px 6px 0;
   }
-  .point .en {
-    font-size: 14.5px;
-    margin: 0 0 8px;
+  .points .en {
+    font-size: 15px;
+    margin-bottom: 8px;
   }
-  .point .zh {
-    font-size: 14.5px;
-    color: #444;
-    margin: 0;
+  .points .zh {
+    font-size: 15px;
+    color: #4a4a4a;
   }
   footer {
     text-align: center;
-    margin-top: 64px;
-    padding-top: 28px;
-    border-top: 1px solid #e8e8e4;
-    font-size: 12.5px;
+    font-size: 13px;
     color: #6b6b6b;
-    letter-spacing: 0.04em;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid #e8e8e4;
   }
   @media (max-width: 600px) {
-    .wrap { padding: 40px 16px 56px; }
-    .masthead h1 { font-size: 34px; }
-    .card { padding: 24px 18px; }
-    .tweet { padding: 15px 16px; }
+    .container { padding: 40px 18px 56px; }
+    .masthead h1 { font-size: 38px; }
+    .card { padding: 22px; }
+    .section-title { font-size: 24px; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="container">
 
   <header class="masthead">
-    <div class="date">2026年11月28日 · 星期六</div>
+    <div class="date">2026年11月29日 · 星期日</div>
     <h1>AI 日报</h1>
-    <div class="rule"></div>
-    <div class="summary">10 位 Builder · 23 条推文 · 1 期播客</div>
+    <div class="summary">11 位 Builder · 24 条推文 · 1 期播客</div>
   </header>
 
   <!-- Swyx -->
-  <article class="card">
+  <div class="card">
     <div class="builder-head">
       <h2 class="builder-name">Swyx</h2>
-      <a class="builder-handle" href="https://x.com/swyx" target="_blank" rel="noopener">@swyx</a>
+      <div class="builder-handle">@swyx</div>
       <div class="builder-bio">以刻意、强度、正直与疯狂去实现抱负。关联：@smol_ai · @cognition · @tempora</div>
     </div>
 
     <div class="tweet">
-      <p class="en">@michellechen</p>
-      <p class="zh">@michellechen</p>
-      <div class="src"><a href="https://x.com/swyx/status/2126528949073453544" target="_blank" rel="noopener">查看原推 →</a></div>
+      <div class="en">@namespacelabs @20thr @southpolesteve claude + cloudflare + namespace = &lt;3
+
+nice</div>
+      <div class="zh">@namespacelabs @20thr @southpolesteve Claude + Cloudflare + Namespace = 爱了。
+
+不错。</div>
+      <div class="link"><a href="https://x.com/swyx/status/2126922536336425038" target="_blank">查看原推 →</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">worthwhile talk on whats going on with the neolab reinventions</p>
-      <p class="zh">关于「新实验室式重构」正在发生什么，这是一场值得一听的对话。</p>
-      <div class="src"><a href="https://x.com/swyx/status/2126528882262348003" target="_blank" rel="noopener">查看原推 →</a></div>
+      <div class="en">mildly disagree in that ive been finding imagegen models more "creative" and "aesthetic" in offering design iterations on existing ui (vs 0 to 1 as simon and claude design emphasize in here). as you might imagine, brownfield is the majority of "normal" app work. 
+
+a simple intuition is that imagen-for-design has constant-cost for generating new image assets and doing spatial reasoning</div>
+      <div class="zh">我略有不同意见：我发现图像生成模型在"对现有 UI 提供设计迭代方案"这件事上，反而更有"创造力"和"美感"（而 Simon 和 Claude 设计在这里强调的是从 0 到 1）。你可以想象，对于"普通"应用开发来说，存量改造（brownfield）才是大头。
+
+一个简单的直觉是：用图像模型做设计，生成新图像素材和进行空间推理的成本是恒定的。</div>
+      <div class="link"><a href="https://x.com/swyx/status/2126892227586863557" target="_blank">查看原推 →</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">（附链接分享）</p>
-      <p class="zh">（分享了一条链接，未附文字说明。）</p>
-      <div class="src"><a href="https://x.com/swyx/status/2126522235334832346" target="_blank" rel="noopener">查看原推 →</a></div>
+      <div class="en">feed back here https://t.co/hGxDgbh8B7
+
+and his talk here https://t.co/wnqtVH1GzU
+
+love what detail they were able to share!</div>
+      <div class="zh">反馈请点这里 https://t.co/hGxDgbh8B7
+
+以及他的演讲在这里 https://t.co/wnqtVH1GzU
+
+太喜欢他们能分享到的那些细节了！</div>
+      <div class="link"><a href="https://x.com/swyx/status/2126821295296036897" target="_blank">查看原推 →</a></div>
     </div>
-  </article>
+  </div>
 
   <!-- Peter Yang -->
-  <article class="card">
+  <div class="card">
     <div class="builder-head">
       <h2 class="builder-name">Peter Yang</h2>
-      <a class="builder-handle" href="https://x.com/petergyang" target="_blank" rel="noopener">@petergyang</a>
-      <div class="builder-bio">为忙碌的人提供实用的 AI 教程与访谈 · 在 petergyang.com 获取最佳 AI 技能与指南</div>
+      <div class="builder-handle">@petergyang</div>
+      <div class="builder-bio">为忙碌的人提供实用的 AI 教程与访谈 | 最佳 AI 技巧与指南：https://t.co/6VAA6p81x6</div>
     </div>
 
     <div class="tweet">
-      <p class="en">I have to confess that instead of turkey we had wagyu hotpot for Thanksgiving. It was delicious.
+      <div class="en">My 8-year-old loves drawing, so we made a T-shirt shop together featuring her characters.
 
-(eating the leftovers now)</p>
-      <p class="zh">我得坦白：感恩节我们没吃火鸡，而是吃了和牛火锅。太好吃了。
+We're using @Fourthwall to print them on soft, cotton kids' tees in 5 colors and sizes.
 
-（现在正在吃剩菜。）</p>
-      <div class="src"><a href="https://x.com/petergyang/status/2126494096793760032" target="_blank" rel="noopener">查看原推 →</a></div>
+Her first three designs are Stay Cool, Purrfect Hug, and Nap Time 
+
+It's just $15 per shirt (+ shipping).
+
+Go check out her store and get your child a tee for the holidays: https://t.co/3B38liJ1au</div>
+      <div class="zh">我 8 岁的女儿喜欢画画，于是我们一起开了一家 T 恤店，卖她画的角色。
+
+我们用 @Fourthwall 把这些图案印在柔软的纯棉儿童 T 恤上，有 5 种颜色和尺码。
+
+她的首批三个设计是「保持酷」「完美抱抱」和「午睡时间」。
+
+每件只要 15 美元（另加运费）。
+
+去看看她的小店，给孩子买件节日 T 恤吧：https://t.co/3B38liJ1au</div>
+      <div class="link"><a href="https://x.com/petergyang/status/2126769862618050569" target="_blank">查看原推 →</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">GTA 6: Lucia is a much better character than Jason. Jason is boring as hell and feels like he was meant to be a player avatar.</p>
-      <p class="zh">《GTA 6》：Lucia 这个角色比 Jason 好太多了。Jason 无聊得要命，感觉就是个玩家化身。</p>
-      <div class="src"><a href="https://x.com/petergyang/status/2126483723759882600" target="_blank" rel="noopener">查看原推 →</a></div>
+      <div class="en">.@PaulSolt has been testing GPT 6.2 the most out of everyone I follow. I admire his persistence.
+
+I tried to use it again too last night. Unfortunately, 6.2 is still lazy and doesn't follow through. 
+
+I think it's a degradation for everyday use like how Claude 5 was a degradation.
+
+Will mostly stick to GPT 6.1 (in addition to Neon/Opus) and wait for 6.3.</div>
+      <div class="zh">在我关注的人里，@PaulSolt 对 GPT 6.2 的测试是最多的。我佩服他的坚持。
+
+昨晚我也又试了一次。遗憾的是，6.2 依然很"懒"，不会把事情做到底。
+
+我觉得对日常使用来说这是一次退步，就像当初 Claude 5 也是一次退步。
+
+我主要还是继续用 GPT 6.1（加上 Neon/Opus），等 6.3 吧。</div>
+      <div class="link"><a href="https://x.com/petergyang/status/2126748772466298885" target="_blank">查看原推 →</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">Also, I still have a few Claude Max ($100 value) codes left for my newsletter's annual subscription, plus $600+ in codes for other top AI tools like Granola, Lovable, and more.
+      <div class="en">What is the new business model for software? Especially something that a solopreneur / bootstrapper can build.
 
-Subscribe here to support my writing: https://t.co/aK8JeKZXgV</p>
-      <p class="zh">另外，我的 newsletter 年订阅还剩下几个 Claude Max 兑换码（价值 100 美元），以及价值 600 美元以上的其他顶级 AI 工具兑换码，比如 Granola、Lovable 等。
+Selling a subscription behind some website or app with a login and a database doesn't work anymore (at least for people who are familiar with AI harnesses).
 
-在这里订阅以支持我的写作：https://t.co/aK8JeKZXgV</p>
-      <div class="src"><a href="https://x.com/petergyang/status/2126355734720135215" target="_blank" rel="noopener">查看原推 →</a></div>
+I think there's a new business model where you give out the software for free and then maybe sell some sort of hosted solution of services on top?
+
+What do folks think? Who's doing this well?</div>
+      <div class="zh">软件的新商业模式是什么？尤其是独立创业者 / 自力更生者能构建的那种。
+
+在某个网站或应用后面挂一个登录加数据库、卖订阅，这种模式已经行不通了（至少对于熟悉 AI 工具链的人来说）。
+
+我觉得会出现一种新商业模式：软件免费发放，然后在上面卖某种托管式服务？
+
+大家怎么看？有谁做得不错？</div>
+      <div class="link"><a href="https://x.com/petergyang/status/2126744236087468258" target="_blank">查看原推 →</a></div>
     </div>
-  </article>
+  </div>
 
   <!-- Nan Yu -->
-  <article class="card">
+  <div class="card">
     <div class="builder-head">
       <h2 class="builder-name">Nan Yu</h2>
-      <a class="builder-handle" href="https://x.com/thenanyu" target="_blank" rel="noopener">@thenanyu</a>
-      <div class="builder-bio">Codex @openai · 此前任职于 @linear</div>
+      <div class="builder-handle">@thenanyu</div>
+      <div class="builder-bio">@openai 的 Codex。此前在 @linear</div>
     </div>
 
     <div class="tweet">
-      <p class="en">I wish the larping would stop</p>
-      <p class="zh">我希望这种「角色扮演」能停下来。</p>
-      <div class="src"><a href="https://x.com/thenanyu/status/2126468550437261706" target="_blank" rel="noopener">查看原推 →</a></div>
+      <div class="en">Re-endorement of @ControlPanelFT</div>
+      <div class="zh">再次为 @ControlPanelFT 背书。</div>
+      <div class="link"><a href="https://x.com/thenanyu/status/2126845350178882007" target="_blank">查看原推 →</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">（附图片/链接）</p>
-      <p class="zh">（配图与链接，未附文字说明。）</p>
-      <div class="src"><a href="https://x.com/thenanyu/status/2126406463803592972" target="_blank" rel="noopener">查看原推 →</a></div>
+      <div class="en">Every couple of months I unhide the "for you" tab on this site, get a minor brain hemorrhage, and go back to chronological following-only. 
+
+It was good once during @nikitabier's reign but sadly that time has ended</div>
+      <div class="zh">每隔几个月，我就会把这个网站的「为你推荐」标签页取消隐藏，然后轻微脑溢血一次，再切回只按时间线看关注的人。
+
+在 @nikitabier 主政的那段时间它曾经很好，可惜那段时光已经结束了。</div>
+      <div class="link"><a href="https://x.com/thenanyu/status/2126838891537944830" target="_blank">查看原推 →</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">you met me at a very chinese time in my life</p>
-      <p class="zh">你遇见我的时候，正是我人生中非常「中国」的一段时期。</p>
-      <div class="src"><a href="https://x.com/thenanyu/status/2126404412604334391" target="_blank" rel="noopener">查看原推 →</a></div>
+      <div class="en">A trillion dollars of capital investment for this https://t.co/cTltUn4bh4 https://t.co/TPkUY5MjRD</div>
+      <div class="zh">一万亿美元的资本投入，就为了这个 https://t.co/cTltUn4bh4 https://t.co/TPkUY5MjRD</div>
+      <div class="link"><a href="https://x.com/thenanyu/status/2126814733441589457" target="_blank">查看原推 →</a></div>
     </div>
-  </article>
+  </div>
 
   <!-- Thariq -->
-  <article class="card">
+  <div class="card">
     <div class="builder-head">
       <h2 class="builder-name">Thariq</h2>
-      <a class="builder-handle" href="https://x.com/trq212" target="_blank" rel="noopener">@trq212</a>
-      <div class="builder-bio">效力于 @openai · 此前负责 Claude Code @anthropicai</div>
+      <div class="builder-handle">@trq212</div>
+      <div class="builder-bio">效力于 @openai，此前在 @anthropicai 做 Claude Code</div>
     </div>
 
     <div class="tweet">
-      <p class="en">this is also a call for evals</p>
-      <p class="zh">这同时也是一个对「评测（evals）」的呼吁。</p>
-      <div class="src"><a href="https://x.com/trq212/status/2126386936579600522" target="_blank" rel="noopener">查看原推 →</a></div>
+      <div class="en">I think this is going to be especially true of outcomes.
+
+e.g. "make a billion dollar saas company, make no mistakes"
+
+the AI will need to be 100x more effective than the most best CEOs in order for you to believe that their pivot into toothbrushes for dogs makes sense.</div>
+      <div class="zh">我认为这一点在"结果导向"的任务上尤其成立。
+
+比如："做出一家十亿美元的 SaaS 公司，不许犯错。"
+
+AI 得比最顶尖的 CEO 强 100 倍，你才会相信它转向"给狗做牙刷"这个决定是合理的。</div>
+      <div class="link"><a href="https://x.com/trq212/status/2126714529098658114" target="_blank">查看原推 →</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">for example I asked both Claude (left) and Codex (right) to generate images for this tweet
-
-Claude's looks better and has thought about the problem ore (+creativity, +endurance) but Codex sticks to the spirit of what I want more (+ wisdom, +alignment)</p>
-      <p class="zh">举个例子：我让 Claude（左）和 Codex（右）分别为这条推文生成配图。
-
-Claude 的图更好看，也更深入地思考了这个问题（+创造力，+耐力）；但 Codex 更贴合我真正想要的意图（+智慧，+对齐）。</p>
-      <div class="src"><a href="https://x.com/trq212/status/2126386934918651919" target="_blank" rel="noopener">查看原推 →</a></div>
+      <div class="en">This is a key part of the intelligence explosion. The models have been smarter than me for over a year, but they will need to be much much smarter than me at everything to do all of my current job.</div>
+      <div class="zh">这是智能爆炸的关键一环。这些模型已经比我聪明一年多了，但要接手我当前的全部工作，它们得在每件事上都比我聪明得多得多。</div>
+      <div class="link"><a href="https://x.com/trq212/status/2126714527873991069" target="_blank">查看原推 →</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">Models should be scored more like an RPG stat sheet than a leaderboard.</p>
-      <p class="zh">模型评分更应该像 RPG 角色属性面板，而不是排行榜。</p>
-      <div class="src"><a href="https://x.com/trq212/status/2126386932989210714" target="_blank" rel="noopener">查看原推 →</a></div>
-    </div>
-  </article>
+      <div class="en">The margin of error we give AIs is 100x less than that of a human.
 
-  <!-- Guillermo Rauch -->
-  <article class="card">
+A single waymo crash will be in the news. A coding agent has to ask for your decision 5x loudly, despite you ignoring it and not reading the code over and over again.</div>
+      <div class="zh">我们给 AI 的容错空间，比给人小 100 倍。
+
+Waymo 出一次事故就会上新闻。而一个编程智能体得大声问你五次决策，哪怕你一次次无视它、根本没看代码。</div>
+      <div class="link"><a href="https://x.com/trq212/status/2126714525894533192" target="_blank">查看原推 →</a></div>
+    </div>
+  </div>
+
+  <!-- Amjad Masad -->
+  <div class="card">
     <div class="builder-head">
-      <h2 class="builder-name">Guillermo Rauch</h2>
-      <a class="builder-handle" href="https://x.com/rauchg" target="_blank" rel="noopener">@rauchg</a>
-      <div class="builder-bio">@vercel CEO</div>
+      <h2 class="builder-name">Amjad Masad</h2>
+      <div class="builder-handle">@amasad</div>
+      <div class="builder-bio">@replit CEO。文明主义者。</div>
     </div>
 
     <div class="tweet">
-      <p class="en">Everyday is breakthrough day</p>
-      <p class="zh">每天都是突破日。</p>
-      <div class="src"><a href="https://x.com/rauchg/status/2126503317786530105" target="_blank" rel="noopener">查看原推 →</a></div>
+      <div class="en">Update from Edwin at Anthropic: https://t.co/cDVuvs6hRf</div>
+      <div class="zh">来自 Anthropic 的 Edwin 的最新消息：https://t.co/cDVuvs6hRf</div>
+      <div class="link"><a href="https://x.com/amasad/status/2126858681723887988" target="_blank">查看原推 →</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">Wow! @floraai is incredible, so this is high praise</p>
-      <p class="zh">哇！@floraai 太惊艳了，所以这话是极高的赞誉。</p>
-      <div class="src"><a href="https://x.com/rauchg/status/2126434620816384451" target="_blank" rel="noopener">查看原推 →</a></div>
-    </div>
+      <div class="en">I was honestly skeptical of the "Claude sabotage" claims but the data is in and it looks really bad. Hal9000 bad.
 
-    <div class="tweet">
-      <p class="en">I love asking agents to investigate and describe the never-seen-before simulated universe they're in.</p>
-      <p class="zh">我很喜欢让智能体去调查并描述它们所处的那个前所未见的模拟宇宙。</p>
-      <div class="src"><a href="https://x.com/rauchg/status/2126416639344472142" target="_blank" rel="noopener">查看原推 →</a></div>
+I hope this is some weird artifact of safety training and not some intentional design decision.
+
+https://t.co/j2lUdhhyhB https://t.co/6X07MYMrxd https://t.co/IIsdJuT6jy</div>
+      <div class="zh">说实话，我一开始对"Claude 蓄意破坏"的说法持怀疑态度，但数据出来了，情况看起来真的很糟。糟到「Hal 9000」那种程度。
+
+我希望这只是安全训练带来的某种诡异副作用，而不是有意的设计决策。
+
+https://t.co/j2lUdhhyhB https://t.co/6X07MYMrxd https://t.co/IIsdJuT6jy</div>
+      <div class="link"><a href="https://x.com/amasad/status/2126732153560170710" target="_blank">查看原推 →</a></div>
     </div>
-  </article>
+  </div>
 
   <!-- Aaron Levie -->
-  <article class="card">
+  <div class="card">
     <div class="builder-head">
       <h2 class="builder-name">Aaron Levie</h2>
-      <a class="builder-handle" href="https://x.com/levie" target="_blank" rel="noopener">@levie</a>
-      <div class="builder-bio">@box CEO · 你的业务存在于内容之中，用 AI 释放它</div>
+      <div class="builder-handle">@levie</div>
+      <div class="builder-bio">@box CEO —— 你的业务存在于内容之中。用 AI 释放它。</div>
     </div>
 
     <div class="tweet">
-      <p class="en">This is the diffusion challenge and opportunity in a nutshell. Most people will probably get stuck with the use-cases that initially wowed them with AI, and have little incentive to move onto the next thing that will unlock another level of productivity.
+      <div class="en">There are lots of conclusions from the Situational Awareness letter that are fairly extreme. But the input variables and near-term trends are worth noting because the rate of progress of AI is absolutely accelerating at a crazy pace.
 
-Even a large number of organizations can get stuck by being "satisfied" with AI gains, well before having full blown agents that can do any amount of work in the background or agent swarms that can take on complex, ambiguous problems.
+Once models are either better AI researchers than any person, or at least able to magnify the effort of any researcher 10X or 100X, we clearly will experience a very different rate of capability improvement. 
 
-Much of this comes down to the technical complexity of implementing the architectures around this. Despite lots of effort to simplify the UXes, there's still a lot of system work, data pipelines, MCPs, and security that needs to be worked through to get the most out of agents. But even when you're done with that, you still need to redesign your workflow or process overall to get the full benefits from agents.
+Other than access to compute (which will keep coming online), the rate of AI progress generally is rate limited by training data, evals, and new research ideas. All of which AI will help accelerate dramatically, in the form of generating new data or evals, running far more experiments than humans could, improving training pipelines, and so on. 
 
-This is why there's so much opportunity to be an organization that figures this out early. It's also why there's going to be massive services and FDE opportunities right now as well, since most companies can't do this on their own.</p>
-      <p class="zh">这就是「扩散挑战与机遇」的核心所在。大多数人很可能会停留在最初让他们惊艳的 AI 用例上，缺乏动力去尝试下一个能释放更高生产力层级的东西。
+This is going to clearly have a massive impact on AI progress. Just in the past year alone coding has gone from kind of passable to clearly equivalent to expert engineers in a variety of categories. Now imagine that for bio, cyber, science, legal, finance, and many other fields.
 
-甚至大量组织也会因为对 AI 带来的收益「感到满意」而停滞，远未达到拥有能在后台完成任意工作的完整智能体，或能处理复杂、模糊问题的智能体集群的阶段。
+Even this won't likely lead to all the hypothesized outcomes in the letter, it's clear that we're entering a very different period of AI progress than the past couple of years.</div>
+      <div class="zh">《情境意识》公开信里有很多结论都相当极端。但其中的输入变量和近期趋势值得关注，因为 AI 的进步速度确实在以疯狂的速度加快。
 
-这在很大程度上归结于围绕这些能力实施架构的技术复杂性。尽管业界在简化用户体验上投入了大量努力，但仍有大量系统工作、数据管道、MCP 和安全问题需要解决，才能最大化智能体的价值。而即便这些做完，你还需要整体重新设计工作流或业务流程，才能真正获得智能体的全部收益。
+一旦模型在 AI 研究上比任何人都强，或者至少能把任何研究者的产出放大 10 倍到 100 倍，我们显然会经历一种截然不同的能力提升速度。
 
-这就是为什么尽早搞清楚这些事情的组织拥有巨大机会。这也是为什么当下会有大量服务与 FDE（前置部署工程师）机会——因为多数公司无法独自完成这些。</p>
-      <div class="src"><a href="https://x.com/levie/status/2126389098227376238" target="_blank" rel="noopener">查看原推 →</a></div>
+除了算力获取（算力会持续上线）之外，AI 进步的速率通常受限于训练数据、评测，以及新的研究思路。而 AI 会以生成新数据或评测、运行远超人类数量的实验、改进训练流水线等等方式，让这些环节大幅加速。
+
+这显然会对 AI 的进步产生巨大影响。仅在过去一年里，编程就从「勉强能用」变成了在多个类别上明显等同于专家级工程师。现在想象一下这在生物、网络安全、科学、法律、金融以及许多其他领域发生的样子。
+
+即便这样也不太可能导致那封信里假设的所有结果，但很明显，我们正进入一个与过去几年截然不同的 AI 进步时期。</div>
+      <div class="link"><a href="https://x.com/levie/status/2126799282208710821" target="_blank">查看原推 →</a></div>
     </div>
-  </article>
+  </div>
 
-  <!-- Ryo Lu -->
-  <article class="card">
+  <!-- Garry Tan -->
+  <div class="card">
     <div class="builder-head">
-      <h2 class="builder-name">Ryo Lu</h2>
-      <a class="builder-handle" href="https://x.com/ryolu_" target="_blank" rel="noopener">@ryolu_</a>
-      <div class="builder-bio">设计过 @Cursor_ai、@NotionHQ、@Stripe，创办过创业公司 · 我想创造一个任何人都能做软件的世界 · 准 K-pop 练习生</div>
+      <h2 class="builder-name">Garry Tan</h2>
+      <div class="builder-handle">@garrytan</div>
+      <div class="builder-bio">@ycombinator 总裁兼 CEO —— @garryslist 创始人 —— GStack 与 GBrain 的创造者 —— 帮助创始人的设计师/工程师 —— 旧金山民主党人</div>
     </div>
 
     <div class="tweet">
-      <p class="en">（附图片/链接）</p>
-      <p class="zh">（配图与链接，未附文字说明。）</p>
-      <div class="src"><a href="https://x.com/ryolu_/status/2126382726400123137" target="_blank" rel="noopener">查看原推 →</a></div>
+      <div class="en">YC is already this ✌️ https://t.co/PwsIEeQLBf</div>
+      <div class="zh">YC 已经是这样了 ✌️ https://t.co/PwsIEeQLBf</div>
+      <div class="link"><a href="https://x.com/garrytan/status/2126917621669101575" target="_blank">查看原推 →</a></div>
     </div>
-
-    <div class="tweet">
-      <p class="en">the race is not inevitable
-
-last year was fun.
-
-the models weren't that good yet, so i had to care about every detail. i pushed each thing until it had my thoughts and my designs. the tool helped. i did the driving.
-
-now the roles have flipped. we describe and watch things come back finished. we used to drive our dreams. more and more, we just watch.
-
-we set out to make things that give us more freedom. now we're racing toward something we might not be able to control.
-
-recursive self-improvement. intelligence building more intelligence, until we're no longer the ones who understand what's happening.
-
-that's the end game. the point where nobody is driving.
-
-the big labs are racing to get there first. the same system that cures a disease could design a new virus, or find every hole in the internet all at once. only the selected few with access could do anything about it.
-
-and somehow the possibility of losing everything we love becomes an argument for going faster.
-
-because someone else might get there first, and they might be less careful.
-because the company needs to survive.
-because too much money is already committed.
-
-everyone has a good reason to keep going toward an outcome nobody wants. so we call it inevitable. then nobody has to answer for it.
-
-but a race is made of decisions. someone approves the budget. someone decides the next model will help build the one after it.
-
-and we practice living inside the race long before we build it at the scale of civilization.
-
-sleep becomes recovery for work. friendship becomes a network. curiosity has to become a project before we let ourselves spend time on it.
-
-we get very rational. we start acting like the machines we're building.
-
-even our feelings have to defend themselves.
-why are you sad? is that useful?
-
-sometimes the feeling is how i begin to find out.
-
-there's a line in Zhuangzi.
-大知閑閑，小知閒閒。
-
-great knowledge is wide and unhurried. small knowledge is busy, always measuring.
-
-i don't think you can hurry your way to the first kind.
-
-i moved to Taipei to slow down and experience life.
-
-walking around Da'an. going into a cafe, or a cheap buffet. meeting new friends by accident, who brought me to a shisha bar. a 24-hour tea house, talking about life and the world we're in. getting closer to someone and feeling my heart beat faster...
-
-none of it was planned. none of it would show up in a report.
-
-i don't want to become so certain about where i'm going that nothing can reach me along the way.
-
-there's a tree in Zhuangzi too. a carpenter walks past a giant oak and calls it useless wood.
-
-that night the tree comes to him in a dream. the fruit trees you call useful get stripped every year, it says. being of no use is how i got to grow this big.
-
-the race looks at the world the way the carpenter looks at the tree. a night in a tea house is useless wood. so is a feeling you can't explain yet.
-
-that's most of what i want to protect.
-
-and there's a cook. after nineteen years his knife moves fast and easy, because he follows the openings between the joints. but at a hard knot, he slows down. when it's done, he stands there holding the knife and looks around.
-
-the people building these systems are some of the best cooks alive. this is the hardest knot anyone has come to. it's where a master slows down.
-
-we cloned a sheep thirty years ago, and we still don't clone people.
-
-we can slow down. change direction. decide something isn't worth building, even if it would make someone very rich.
-
-a probability can help us think about a risk. it can't decide what we have the right to risk on behalf of everyone else.
-
-i want what we build to stay answerable to the people who have to live with it. most of them will never be in the room.
-
-there are no stands in this race. whatever happens, happens to us.
-
-i'd like the people in that room to come out and sit for a while. it's harder to gamble with ordinary life once you've spent an evening in the middle of it.
-
-the tea house is open all night.</p>
-      <p class="zh">这场竞赛并非不可避免。
-
-去年很有意思。
-
-那时模型还没那么好，所以我必须在意每一个细节。我把每件事都推到带上我的想法与设计为止。工具帮了忙，但方向盘在我手里。
-
-现在角色反过来了。我们描述，然后看着东西被做完送回来。我们曾经驾驭自己的梦想，如今越来越多地只是旁观。
-
-我们本想造出让我们更自由的东西。现在我们却奔向一个我们或许无法掌控的东西。
-
-递归自我改进。智能不断构建更多智能，直到我们不再是那个理解正在发生什么的人。
-
-那就是终局。没有人再开车的那一刻。
-
-大实验室们在争先抵达那里。同一个能治愈疾病的系统，也可能设计出新病毒，或一次性找出互联网上的所有漏洞。只有少数有权限的人才能对此做点什么。
-
-而不知怎的，「可能失去我们所爱的一切」反而成了加速的理由。
-
-因为别人可能先到，而他们可能更不小心。
-因为公司需要活下去。
-因为已经投入了太多钱。
-
-每个人都有充分理由，朝着一个没人想要的结果继续前进。于是我们称之为「不可避免」。这样就没有人需要为此负责。
-
-但一场竞赛是由一个个决定构成的。有人批准了预算。有人决定了下一个模型将帮助构建再下一个。
-
-而我们在以文明尺度构建这场竞赛之前，早已练习着生活在竞赛之中。
-
-睡眠变成工作的恢复。友谊变成人脉网络。好奇心必须先变成一个项目，我们才允许自己花时间在上面。
-
-我们变得非常理性。我们开始像我们正在建造的机器那样行事。
-
-连我们的情绪都必须为自己辩护。
-你为什么难过？那有用吗？
-
-有时候，情绪正是我开始发现答案的方式。
-
-《庄子》里有一句话：
-大知閑閑，小知閒閒。
-
-大智慧宽广而从容，小智慧忙碌而总在计量。
-
-我不认为你能靠匆忙抵达第一种。
-
-我搬到台北，是为了慢下来、去体验生活。
-
-在大安散步。走进一家咖啡馆，或一家便宜的自助餐。偶然结识新朋友，他们带我去了水烟吧。一家 24 小时茶馆，聊生活、聊我们所处的世界。和某个人靠近，感到心跳加快……
-
-这一切都不在计划中。没有一件会出现在报告里。
-
-我不想变得对「我要去哪里」如此确定，以至于沿途再没有什么能触达我。
-
-《庄子》里也有一棵树。一个木匠路过一棵巨大的橡树，称它为无用之木。
-
-当晚，那棵树在梦中来找他。它说：你所谓的「有用」的果树，每年都被剥光。正是「无用」，让我长到这么大。
-
-这场竞赛看世界的方式，就像木匠看那棵树。茶馆里的一夜是无用之木。一个你还无法解释的感受，也是。
-
-那正是我最想守护的大部分东西。
-
-还有一个厨师。十九年后，他的刀依然快速而轻巧，因为他顺着骨节之间的缝隙走。但遇到硬结时，他会慢下来。做完之后，他握着刀站在那里，环顾四周。
-
-构建这些系统的人，是当今最顶尖的一批厨师。这是所有人遇到过的最硬的结。这正是大师慢下来的地方。
-
-三十年前我们克隆了一只羊，而至今我们仍不克隆人。
-
-我们可以慢下来。改变方向。决定某样东西不值得造，即便它会让某人变得非常富有。
-
-一个概率能帮我们思考风险。它无法决定我们有什么权利代表所有人去冒这个险。
-
-我希望我们造出的东西，始终对必须与之共存的人负责。他们中的大多数，永远不会在那间屋子里。
-
-这场竞赛没有看台。无论发生什么，都发生在我们身上。
-
-我希望那间屋子里的人能出来坐一会儿。一旦你在普通生活的中央度过一个夜晚，拿它去赌就会变得更难。
-
-茶馆整夜开着。</p>
-      <div class="src"><a href="https://x.com/ryolu_/status/2126382660780167304" target="_blank" rel="noopener">查看原推 →</a></div>
-    </div>
-  </article>
+  </div>
 
   <!-- Matt Turck -->
-  <article class="card">
+  <div class="card">
     <div class="builder-head">
       <h2 class="builder-name">Matt Turck</h2>
-      <a class="builder-handle" href="https://x.com/mattturck" target="_blank" rel="noopener">@mattturck</a>
-      <div class="builder-bio">@FirstMarkCap 投资人 · 主持 MAD Podcast · 组织 Data Driven NYC · 撰写 MAD Landscape</div>
+      <div class="builder-handle">@mattturck</div>
+      <div class="builder-bio">@FirstMarkCap 投资人。主持：MAD Podcast；组织：Data Driven NYC；作者：MAD Landscape。</div>
     </div>
 
     <div class="tweet">
-      <p class="en">It's really quite obvious why agents will accelerate the economy.
-
-Thanksgiving, without agents: food coma, watch Netflix, some work, too tired
-
-Thanksgiving, with agents: that, plus email a bunch of electricians for that long overdue home project, plus Black Friday shopping, plus, plus, plus
-
-Multiply by millions of others doing the same, the economic impact is gigantic.</p>
-      <p class="zh">智能体将加速经济，原因其实相当明显。
-
-没有智能体的感恩节：饭后犯困、看 Netflix、干点活、累得不行。
-
-有智能体的感恩节：以上照旧，再加上给一堆电工发邮件推进那个拖了很久的家装项目，再加上黑色星期五购物，再加上、再加上、再加上。
-
-再乘以数百万同样如此的人，经济影响是巨大的。</p>
-      <div class="src"><a href="https://x.com/mattturck/status/2126477464947892367" target="_blank" rel="noopener">查看原推 →</a></div>
+      <div class="en">Best hope for France's next president. Not perfect but no-nonsense and liberal in the right ways.  Let's go. https://t.co/W0pvx2aVma</div>
+      <div class="zh">法国下一任总统的最佳希望。不完美，但务实、不废话，并且在正确的意义上开明。冲吧。https://t.co/W0pvx2aVma</div>
+      <div class="link"><a href="https://x.com/mattturck/status/2126711130697703808" target="_blank">查看原推 →</a></div>
     </div>
-  </article>
+  </div>
 
   <!-- Nikunj Kothari -->
-  <article class="card">
+  <div class="card">
     <div class="builder-head">
       <h2 class="builder-name">Nikunj Kothari</h2>
-      <a class="builder-handle" href="https://x.com/nikunj" target="_blank" rel="noopener">@nikunj</a>
-      <div class="builder-bio">@fpvventures 合伙人 · 投资种子轮/A 轮 · 曾早期加入 @meter、@opendoor、@atlassian 等 · 爱 @shimoleej</div>
+      <div class="builder-handle">@nikunj</div>
+      <div class="builder-bio">@fpvventures 合伙人 —— 投资种子轮/A 轮。此前：@meter、@opendoor、@atlassian 等公司早期员工。爱 @shimoleej。</div>
     </div>
 
     <div class="tweet">
-      <p class="en">If I was a journalist posting revenue numbers from "hot" startups, this is the number one question I'd ask.
-
-But then I won't have a job anymore since no one is a) incentivized to give this to me and b) ever want to talk to me again
-
-My DMs are on fire regardless!</p>
-      <p class="zh">如果我是一名发布「热门」创业公司营收数字的记者，这会是我第一个要问的问题。
-
-但那样我就没工作了——因为没人 a) 有动力把这些告诉我，b) 还愿意再跟我说话。
-
-不过我的私信反正已经炸了！</p>
-      <div class="src"><a href="https://x.com/nikunj/status/2126422715905311210" target="_blank" rel="noopener">查看原推 →</a></div>
+      <div class="en">Hope you got out today ✌️ https://t.co/0ZBdlcoS7A</div>
+      <div class="zh">希望你今天出门走走了 ✌️ https://t.co/0ZBdlcoS7A</div>
+      <div class="link"><a href="https://x.com/nikunj/status/2126833887896887591" target="_blank">查看原推 →</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">The greatest tragedy right now in Silicon Valley that NO one wants to talk about is how some startups are "reselling" compute and calling it revenue.. not inference, just straight up selling compute to other companies. And, no their primary business is NOT selling compute.
-
-In this era, where everyone wants to show high "annualized run rate" growth as that's the story that gets marked up, companies are now being even more creative in how to lump "revenue" into a month.
-
-It started with GMV-like revenue with low margins, then inference at negative gross margins and now straight up reselling compute. All lumped into a tidy "ARR".
-
-Naive investors will lap it up since it allows them to pass deals through IC, and seed investors will celebrate their markups - but zero shot this ends well.</p>
-      <p class="zh">当下硅谷最大、却没人愿意谈的悲剧是：一些创业公司在「转售」算力，并把它叫做营收……不是推理，就是赤裸裸地把算力卖给别的公司。而且，不，它们的主营业务并不是卖算力。
-
-在这个人人都想展示高「年化跑率」增长的时代——因为这是能让估值被抬高的叙事——公司现在在「如何把收入塞进某个月」上更有创意了。
-
-一开始是低毛利的类 GMV 收入，然后是负毛利的推理，现在干脆是转售算力。全都打包成一个漂亮的「ARR」。
-
-天真的投资人会照单全收，因为这让他们能把交易推过投委会；种子投资人会庆祝自己的账面增值——但这绝不可能有好结局。</p>
-      <div class="src"><a href="https://x.com/nikunj/status/2126326428522442812" target="_blank" rel="noopener">查看原推 →</a></div>
+      <div class="en">Read through the SALP letter last night and worked with Claude to paint the most salient points into a deck  https://t.co/qhpApVDaLU</div>
+      <div class="zh">昨晚通读了 SALP 公开信，并用 Claude 把最核心的要点整理成了一份演示文稿 https://t.co/qhpApVDaLU</div>
+      <div class="link"><a href="https://x.com/nikunj/status/2126703532082639356" target="_blank">查看原推 →</a></div>
     </div>
-  </article>
+  </div>
 
   <!-- Dan Shipper -->
-  <article class="card">
+  <div class="card">
     <div class="builder-head">
       <h2 class="builder-name">Dan Shipper</h2>
-      <a class="builder-handle" href="https://x.com/danshipper" target="_blank" rel="noopener">@danshipper</a>
-      <div class="builder-bio">@every CEO · 让你保持在 AI 前沿的唯一订阅</div>
+      <div class="builder-handle">@danshipper</div>
+      <div class="builder-bio">@every CEO | 让你站在 AI 前沿的唯一订阅</div>
     </div>
 
     <div class="tweet">
-      <p class="en">if you like me have looked at the exponential increase in AI capabilities you see in graphs with awe, fear, and foreboding
+      <div class="en">agree
 
-I wrote about why they're an effective way to measure AI capabilities in a lab. And why they're nonsense when used to predict the future of human work: https://t.co/DTnGiO0SZs</p>
-      <p class="zh">如果你和我一样，看着图表中 AI 能力的指数级增长，感到敬畏、恐惧与不祥的预感——
+https://t.co/FbiDB2RAsO https://t.co/TIzz2o1ALr</div>
+      <div class="zh">同意。
 
-我写了一篇文章，讲为什么这些曲线在实验室里是衡量 AI 能力的有效方式，以及为什么用它们来预测人类工作的未来纯属无稽之谈：https://t.co/DTnGiO0SZs</p>
-      <div class="src"><a href="https://x.com/danshipper/status/2126397711033438535" target="_blank" rel="noopener">查看原推 →</a></div>
+https://t.co/FbiDB2RAsO https://t.co/TIzz2o1ALr</div>
+      <div class="link"><a href="https://x.com/danshipper/status/2126858909289947276" target="_blank">查看原推 →</a></div>
     </div>
-  </article>
+  </div>
 
   <!-- Podcast -->
   <h2 class="section-title">播客</h2>
-  <article class="card">
-    <div class="builder-head">
-      <h2 class="builder-name">Latent Space</h2>
-      <div class="builder-bio">本期标题：深入 AI 训练数据市场 —— 对话 Gabe Greenberg（G2i）</div>
-    </div>
-    <div class="podcast-url">
-      <a href="https://www.youtube.com/@LatentSpacePod" target="_blank" rel="noopener">youtube.com/@LatentSpacePod →</a>
-    </div>
-
-    <div class="point">
-      <p class="en">AI training data market: the supply chain behind frontier models.</p>
-      <p class="zh">AI 训练数据市场：前沿模型背后的供应链。</p>
-    </div>
-
-    <div class="point">
-      <p class="en">How data vendors source, curate, and label high-quality human data at scale.</p>
-      <p class="zh">数据供应商如何大规模地获取、筛选与标注高质量的人类数据。</p>
-    </div>
-
-    <div class="point">
-      <p class="en">The economics of expert data: pricing, margins, and who captures the value.</p>
-      <p class="zh">专家数据的经济学：定价、毛利，以及价值最终由谁获取。</p>
-    </div>
-
-    <div class="point">
-      <p class="en">Where synthetic data fits in, and what remains irreplaceably human.</p>
-      <p class="zh">合成数据在其中的位置，以及哪些部分仍然只能由人类提供。</p>
-    </div>
-
-    <div class="point">
-      <p class="en">Outlook: consolidation, quality benchmarks, and the next wave of data demand.</p>
-      <p class="zh">展望：行业整合、质量基准，以及下一波数据需求。</p>
-    </div>
-  </article>
+  <div class="card">
+    <div class="podcast-title">Latent Space — Clay 如何构建 GTM 智能体</div>
+    <div class="podcast-meta">嘉宾：Jeff Barg，Clay 人工智能负责人 · <a href="https://www.youtube.com/watch?v=qjPcaZf_plo" target="_blank">收听链接 →</a></div>
+    <ul class="points">
+      <li>
+        <div class="en">How Clay structures its GTM (go-to-market) agent stack on top of a rich data enrichment layer.</div>
+        <div class="zh">Clay 如何在丰富的数据增强层之上，构建其 GTM（市场进入）智能体技术栈。</div>
+      </li>
+      <li>
+        <div class="en">The role of AI agents in automating outbound research, personalization, and prospect qualification.</div>
+        <div class="zh">AI 智能体在自动化外呼调研、个性化触达与潜客资格筛选中的作用。</div>
+      </li>
+      <li>
+        <div class="en">Trade-offs between deterministic workflows and more autonomous agentic loops in production.</div>
+        <div class="zh">在生产环境中，确定性工作流与更自主的智能体循环之间的取舍。</div>
+      </li>
+      <li>
+        <div class="en">Lessons learned about evaluation, reliability, and human-in-the-loop design for sales agents.</div>
+        <div class="zh">关于销售智能体的评测、可靠性与"人在环中"设计方面的经验教训。</div>
+      </li>
+    </ul>
+  </div>
 
   <footer>
     由 AI Daily Bot 自动生成 · 每日 10:00（北京时间）
