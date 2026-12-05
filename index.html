@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 日报 · 2026年12月04日</title>
+<title>AI 日报 · 2026年12月05日</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -15,11 +15,12 @@
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
   }
-  .container {
+  .wrap {
     max-width: 680px;
     margin: 0 auto;
-    padding: 64px 32px 80px;
+    padding: 64px 28px 80px;
   }
+  /* Masthead */
   .masthead {
     text-align: center;
     padding-bottom: 40px;
@@ -28,570 +29,646 @@
   }
   .masthead .date {
     font-size: 13px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #6b6b6b;
     margin-bottom: 14px;
   }
   .masthead h1 {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 44px;
-    font-weight: normal;
-    margin: 0 0 18px;
+    font-size: 52px;
+    font-weight: 400;
     letter-spacing: 0.02em;
-  }
-  .masthead h1::after {
-    content: "";
-    display: block;
-    width: 56px;
-    height: 3px;
-    background: #8b5e3c;
-    margin: 18px auto 0;
+    margin: 0 0 16px;
+    color: #1a1a1a;
   }
   .masthead .stats {
     font-size: 14px;
     color: #6b6b6b;
-    margin-top: 20px;
   }
+  .masthead .stats span {
+    color: #8b5e3c;
+    font-weight: 600;
+  }
+  /* Builder card */
   .card {
     background: #ffffff;
     border: 1px solid #e8e8e4;
     border-radius: 8px;
-    padding: 28px 30px;
+    padding: 28px 28px 12px;
     margin-bottom: 28px;
   }
   .builder-head {
-    margin-bottom: 22px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #f0f0ec;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
   }
   .builder-name {
-    font-family: Georgia, serif;
-    font-size: 21px;
-    font-weight: bold;
-    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #1a1a1a;
   }
   .builder-handle {
     font-size: 14px;
     color: #2c6bae;
-    margin-left: 6px;
-    font-weight: normal;
   }
   .builder-bio {
-    font-size: 13.5px;
+    font-size: 13px;
     color: #6b6b6b;
-    margin: 8px 0 0;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #f0f0ec;
   }
+  /* Tweet block */
   .tweet {
     border-left: 3px solid #e8e0d0;
     background: #fdfdfb;
-    padding: 14px 18px;
+    padding: 16px 18px;
     margin-bottom: 18px;
-    border-radius: 0 4px 4px 0;
+    border-radius: 0 6px 6px 0;
   }
-  .tweet:last-child { margin-bottom: 0; }
   .tweet .en {
     font-size: 14.5px;
     color: #1a1a1a;
-    margin: 0 0 10px;
-    white-space: pre-wrap;
-    word-break: break-word;
+    margin-bottom: 10px;
+    white-space: pre-line;
   }
   .tweet .zh {
     font-size: 14px;
     color: #4a4a4a;
-    margin: 0 0 10px;
-    white-space: pre-wrap;
-    word-break: break-word;
+    margin-bottom: 12px;
+    white-space: pre-line;
   }
-  .tweet .link {
-    font-size: 12.5px;
+  .tweet .src {
+    font-size: 12px;
+    color: #6b6b6b;
   }
-  .tweet .link a {
+  .tweet .src a {
     color: #2c6bae;
     text-decoration: none;
+    word-break: break-all;
   }
-  .tweet .link a:hover { text-decoration: underline; }
-  .tweet a.inline {
-    color: #2c6bae;
-    text-decoration: none;
-  }
-  .tweet a.inline:hover { text-decoration: underline; }
-  .podcast-section {
-    margin-top: 52px;
-  }
+  .tweet .src a:hover { text-decoration: underline; }
+  /* Podcast */
   .section-title {
     font-family: Georgia, serif;
     font-size: 26px;
-    font-weight: normal;
-    margin: 0 0 24px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #e8e8e4;
+    font-weight: 400;
+    margin: 56px 0 24px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #8b5e3c;
+    display: inline-block;
   }
-  .podcast-name {
-    font-size: 13px;
-    letter-spacing: 0.1em;
+  .podcast {
+    background: #ffffff;
+    border: 1px solid #e8e8e4;
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 28px;
+  }
+  .podcast .pod-name {
+    font-size: 12px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #8b5e3c;
-    margin: 0 0 6px;
+    margin-bottom: 8px;
   }
-  .podcast-title {
-    font-family: Georgia, serif;
+  .podcast h3 {
     font-size: 19px;
-    margin: 0 0 8px;
-    line-height: 1.5;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: #1a1a1a;
   }
-  .podcast-url {
-    font-size: 12.5px;
-    margin: 0 0 18px;
+  .podcast .pod-sub {
+    font-size: 13px;
+    color: #6b6b6b;
+    margin-bottom: 20px;
   }
-  .podcast-url a { color: #2c6bae; text-decoration: none; }
-  .podcast-url a:hover { text-decoration: underline; }
-  .podcast-desc-en {
+  .podcast .pod-sub a {
+    color: #2c6bae;
+    text-decoration: none;
+  }
+  .podcast .pod-sub a:hover { text-decoration: underline; }
+  .point {
+    margin-bottom: 16px;
+    padding-left: 16px;
+    border-left: 2px solid #f0f0ec;
+  }
+  .point .en {
     font-size: 14px;
     color: #1a1a1a;
-    margin: 0 0 8px;
+    margin-bottom: 6px;
   }
-  .podcast-desc-zh {
+  .point .zh {
     font-size: 14px;
     color: #4a4a4a;
-    margin: 0 0 18px;
   }
+  /* Footer */
   .footer {
     text-align: center;
     margin-top: 64px;
     padding-top: 28px;
     border-top: 1px solid #e8e8e4;
-    font-size: 13px;
+    font-size: 12.5px;
     color: #6b6b6b;
+    letter-spacing: 0.04em;
   }
   @media (max-width: 600px) {
-    .container { padding: 40px 18px 60px; }
-    .masthead h1 { font-size: 34px; }
-    .card { padding: 22px 18px; }
-    .tweet { padding: 12px 14px; }
+    .wrap { padding: 40px 16px 56px; }
+    .masthead h1 { font-size: 38px; }
+    .card { padding: 20px 18px 6px; }
+    .podcast { padding: 20px 18px; }
+    .tweet { padding: 14px 14px; }
+    .section-title { font-size: 22px; }
   }
 </style>
 </head>
 <body>
-<div class="container">
+<div class="wrap">
 
   <header class="masthead">
-    <div class="date">2026年12月04日 星期五</div>
+    <div class="date">2026年12月05日 · 星期六</div>
     <h1>AI 日报</h1>
-    <div class="stats">本期收录 14 位 Builder · 25 条推文 · 1 期播客</div>
+    <div class="stats"><span>12</span> 位 Builder · <span>22</span> 条推文 · <span>1</span> 期播客</div>
   </header>
 
   <!-- Swyx -->
-  <section class="card">
+  <article class="card">
     <div class="builder-head">
-      <h2 class="builder-name">Swyx <span class="builder-handle">@swyx</span></h2>
-      <p class="builder-bio">achieve ambition with intentionality, intensity, integrity &amp; insanity. · @smol_ai · @cognition · @tempora</p>
+      <span class="builder-name">Swyx</span>
+      <span class="builder-handle">@swyx</span>
+    </div>
+    <div class="builder-bio">以刻意、强度、正直与疯狂去实现抱负。 · 关联：@smol_ai · @cognition · @tempora</div>
+
+    <div class="tweet">
+      <div class="en">@lennysan @latentspacepod @OdeDevs https://t.co/LTUrPevlya</div>
+      <div class="zh">@lennysan @latentspacepod @OdeDevs（附链接）</div>
+      <div class="src"><a href="https://x.com/swyx/status/2128964998018019495" target="_blank" rel="noopener">x.com/swyx/status/2128964998018019495</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">presenting: the future CEO of Microsoft https://t.co/sjH3tDyR5d</p>
-      <p class="zh">隆重介绍：微软未来的 CEO。</p>
-      <div class="link"><a href="https://x.com/swyx/status/2128377580181233756" target="_blank">查看原推 →</a></div>
+      <div class="en">Forward Deployed Engineering is the fastest growing tech job sector according to @lennysan — and we're excited to launch our new FDE @latentspacepod!
+
+This is the first podcast that @OdeDevs with Anthropic has EVER done — revealing the entire story from founding to raising $1.5B from Ant, Blackstone, Hellman &amp; Friedman, Goldman Sachs etc as a team of ~100 people for a SERVICES business — and why quality FDE is both so hard and so valuable.
+
+stay a while and listen! and subscribe ofc</div>
+      <div class="zh">据 @lennysan 所说，前置部署工程（Forward Deployed Engineering，FDE）是增长最快的技术岗位领域——我们非常兴奋地在 @latentspacepod 推出全新一期 FDE 专题！
+
+这是 @OdeDevs 与 Anthropic 合作的史上第一档播客——完整披露了从创立到以约 100 人团队、为一家"服务型"公司从 Ant、Blackstone、Hellman &amp; Friedman、高盛等募集 15 亿美元的全过程——以及为什么高质量的 FDE 既如此困难、又如此有价值。
+
+留下来听一会儿吧！当然，记得订阅。</div>
+      <div class="src"><a href="https://x.com/swyx/status/2128964891298144590" target="_blank" rel="noopener">x.com/swyx/status/2128964891298144590</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">once again we have built the Torment Nexus from the hit tv show, Don’t Build the Torment Nexus https://t.co/BXcNxvm8TQ https://t.co/JgZCIiZHN1</p>
-      <p class="zh">我们又一次造出了那部热门剧集《别造折磨中枢》里的「折磨中枢」。</p>
-      <div class="link"><a href="https://x.com/swyx/status/2128126172194373954" target="_blank">查看原推 →</a></div>
+      <div class="en">YESS https://t.co/EuEa9jMU8h</div>
+      <div class="zh">太棒了！（附链接）</div>
+      <div class="src"><a href="https://x.com/swyx/status/2128936645152170067" target="_blank" rel="noopener">x.com/swyx/status/2128936645152170067</a></div>
     </div>
-  </section>
-
-  <!-- Josh Woodward -->
-  <section class="card">
-    <div class="builder-head">
-      <h2 class="builder-name">Josh Woodward <span class="builder-handle">@joshwoodward</span></h2>
-      <p class="builder-bio">VP, @Google @GoogleLabs @GeminiApp @GoogleAIStudio</p>
-    </div>
-
-    <div class="tweet">
-      <p class="en">We’re hoping to enable it for Europe next… stay tuned! Let us know how you’re liking it or how we can make it better!</p>
-      <p class="zh">我们希望在接下来将它开放到欧洲……敬请期待！欢迎告诉我们你的使用体验，以及我们还能如何改进。</p>
-      <div class="link"><a href="https://x.com/joshwoodward/status/2128229984515006638" target="_blank">查看原推 →</a></div>
-    </div>
-
-    <div class="tweet">
-      <p class="en">New in Gemini: You can now give tasks to Gemini in 184 more countries for free! 
-
-With the new Gemini models, we've been able to go from 6 to 184 countries/territories in the last 15 days.
-
-Most people still treat AI like a Q&amp;A machine. Over the last couple of weeks, lots of people on @geminiapp have started learning a new habit. You can hand off tasks to Gemini, and it works as your personal assistant to save you time and money in the background.</p>
-      <p class="zh">Gemini 新功能：现在你可以在另外 184 个国家/地区免费把任务交给 Gemini 处理！
-
-借助新的 Gemini 模型，我们在过去 15 天里把覆盖范围从 6 个国家/地区扩展到 184 个。
-
-大多数人仍把 AI 当作一台问答机器。而在过去几周里，@geminiapp 上的许多用户开始养成一个新习惯：你可以把任务直接交给 Gemini，让它在后台作为你的私人助理，帮你节省时间和金钱。</p>
-      <div class="link"><a href="https://x.com/joshwoodward/status/2128229982975689048" target="_blank">查看原推 →</a></div>
-    </div>
-  </section>
-
-  <!-- Thibault Sottiaux -->
-  <section class="card">
-    <div class="builder-head">
-      <h2 class="builder-name">Thibault Sottiaux <span class="builder-handle">@thsottiaux</span></h2>
-      <p class="builder-bio">Codex &amp; ChatGPT @OpenAI</p>
-    </div>
-
-    <div class="tweet">
-      <p class="en">Dear EU, you now have dots. Dear plus users, you now have dots too (and included in the plan!). Give it something hard to do (or not!). https://t.co/uLDeRdXTxQ</p>
-      <p class="zh">亲爱的欧盟用户，你们现在也有「小圆点」了。亲爱的 Plus 用户，你们同样有了（而且已包含在套餐内！）。给它安排点难活儿吧（或者不安排也行！）。</p>
-      <div class="link"><a href="https://x.com/thsottiaux/status/2128180097371021400" target="_blank">查看原推 →</a></div>
-    </div>
-  </section>
+  </article>
 
   <!-- Peter Yang -->
-  <section class="card">
+  <article class="card">
     <div class="builder-head">
-      <h2 class="builder-name">Peter Yang <span class="builder-handle">@petergyang</span></h2>
-      <p class="builder-bio">Practical AI tutorials and interviews for busy people | Get my best AI skills and guides at https://t.co/6VAA6p81x6</p>
+      <span class="builder-name">Peter Yang</span>
+      <span class="builder-handle">@petergyang</span>
+    </div>
+    <div class="builder-bio">为忙碌人群打造的实用 AI 教程与访谈 | 在我的网站获取最佳 AI 技能与指南</div>
+
+    <div class="tweet">
+      <div class="en">If you enjoyed this, sign up for free to my newsletter to get my best AI and product guides.
+
+Join 110,000+ subscribers here:
+https://t.co/yz9xcsfrhF</div>
+      <div class="zh">如果你喜欢这些内容，欢迎免费订阅我的通讯，获取我最好的 AI 与产品指南。
+
+已有 11 万+ 订阅者加入：
+（链接）</div>
+      <div class="src"><a href="https://x.com/petergyang/status/2129099347719782838" target="_blank" rel="noopener">x.com/petergyang/status/2129099347719782838</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">Grade 3 US public school math:
-
-281 + 115 = ?
-
-Grade 3 Russian math:
-
-What the sum of all the two-digit odd numbers?
-
-Russians don’t mess around.</p>
-      <p class="zh">美国公立学校三年级数学题：
-
-281 + 115 = ？
-
-俄罗斯三年级数学题：
-
-所有两位奇数之和是多少？
-
-俄罗斯人可真不含糊。</p>
-      <div class="link"><a href="https://x.com/petergyang/status/2128338342727360672" target="_blank">查看原推 →</a></div>
+      <div class="en">My "work day" now is getting my agents to start some ambitious tasks with some vague prompts and then playing a GTA 6 mission while checking in with the agents on my phone.</div>
+      <div class="zh">我现在的"工作日"就是：用一些模糊的提示词让我的智能体去启动一些有野心的任务，然后打一局 GTA 6 的任务，同时用手机查看智能体的进展。</div>
+      <div class="src"><a href="https://x.com/petergyang/status/2128920435064816074" target="_blank" rel="noopener">x.com/petergyang/status/2128920435064816074</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">@asha_shar let me interview you :)</p>
-      <p class="zh">@asha_shar 让我采访你一下吧 :)</p>
-      <div class="link"><a href="https://x.com/petergyang/status/2128332484366750082" target="_blank">查看原推 →</a></div>
+      <div class="en">Maybe I'm a dinosaur, but I don't get the hype around cloud threads for everyday knowledge work.
+
+1. They can't use my main browser or computer, so they struggle to work with any site I need to stay signed in to. Yes, I can sign in on a VM, but it logs me out too often.
+
+2. For video editing and content work, I don't want to upload multiple GB to the cloud just to make edits.
+
+I get how cloud threads are great for coding though.
+
+Am I missing something?</div>
+      <div class="zh">也许我是个老古董，但我实在不理解"云端线程"在日常知识工作中的炒作。
+
+1. 它们用不了我的主浏览器或电脑，所以对于任何需要保持登录状态的网站都很难操作。是的，我可以在虚拟机上登录，但它太频繁地把我登出了。
+
+2. 对于视频剪辑和内容工作，我不想为了做编辑就把好几个 GB 上传到云端。
+
+我理解云端线程对编程来说很棒。
+
+是我漏掉了什么吗？</div>
+      <div class="src"><a href="https://x.com/petergyang/status/2128900038587998660" target="_blank" rel="noopener">x.com/petergyang/status/2128900038587998660</a></div>
     </div>
+  </article>
+
+  <!-- Nan Yu -->
+  <article class="card">
+    <div class="builder-head">
+      <span class="builder-name">Nan Yu</span>
+      <span class="builder-handle">@thenanyu</span>
+    </div>
+    <div class="builder-bio">在 @openai 做 codex。此前在 @linear。</div>
 
     <div class="tweet">
-      <p class="en">This woman is a visionary https://t.co/ppSy0GB1ST</p>
-      <p class="zh">这位女士是一位远见者。</p>
-      <div class="link"><a href="https://x.com/petergyang/status/2128277775169814739" target="_blank">查看原推 →</a></div>
+      <div class="en">I'm forever long accomplished WoW and Magic players https://t.co/IiHCoed4dn</div>
+      <div class="zh">我永远看好那些有成就的《魔兽世界》和《万智牌》玩家。（附链接）</div>
+      <div class="src"><a href="https://x.com/thenanyu/status/2129013217884270813" target="_blank" rel="noopener">x.com/thenanyu/status/2129013217884270813</a></div>
     </div>
-  </section>
+  </article>
 
   <!-- Thariq -->
-  <section class="card">
+  <article class="card">
     <div class="builder-head">
-      <h2 class="builder-name">Thariq <span class="builder-handle">@trq212</span></h2>
-      <p class="builder-bio">at your service @openai, formerly Claude Code @anthropicai</p>
+      <span class="builder-name">Thariq</span>
+      <span class="builder-handle">@trq212</span>
+    </div>
+    <div class="builder-bio">在 @openai 为你服务，此前在 @anthropicai 做 Claude Code。</div>
+
+    <div class="tweet">
+      <div class="en">Really glad for all the transparency from AI companies to the public recently.
+
+Can't overstate how much some of these were closely held secrets.</div>
+      <div class="zh">最近 AI 公司对公众的透明度真是让人欣慰。
+
+无法过分强调，其中有些东西过去是多么被严密保守的秘密。</div>
+      <div class="src"><a href="https://x.com/trq212/status/2128935186499063961" target="_blank" rel="noopener">x.com/trq212/status/2128935186499063961</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">this seems like a good idea. beyond the RSI pacing benefits, having internal models that are more powerful than public ones has always felt against the spirit of fairness and abundance
-
-though there are still tricky questions to work out with pricing and classifiers https://t.co/S6vJDApjbW</p>
-      <p class="zh">这似乎是个好主意。除了 RSI（递归自我改进）节奏上的好处之外，拥有比公开模型更强大的内部模型，一直让人觉得违背了公平与丰裕的精神。
-
-不过，在定价和分类器方面，仍有棘手的问题需要解决。</p>
-      <div class="link"><a href="https://x.com/trq212/status/2128294166715380114" target="_blank">查看原推 →</a></div>
+      <div class="en">swyx and I talk about why so many cracked pretraining and RL leads used to be guild leaders and games as proxies for achievement https://t.co/2QiFMC0JsC</div>
+      <div class="zh">我和 swyx 聊了聊：为什么那么多顶尖的预训练和强化学习负责人过去都是公会会长，以及游戏为何能作为成就的替代指标。（附链接）</div>
+      <div class="src"><a href="https://x.com/trq212/status/2128900569637208571" target="_blank" rel="noopener">x.com/trq212/status/2128900569637208571</a></div>
     </div>
-  </section>
+  </article>
 
-  <!-- Amjad Masad -->
-  <section class="card">
+  <!-- Google Labs -->
+  <article class="card">
     <div class="builder-head">
-      <h2 class="builder-name">Amjad Masad <span class="builder-handle">@amasad</span></h2>
-      <p class="builder-bio">ceo @replit. civilizationist</p>
+      <span class="builder-name">Google Labs</span>
+      <span class="builder-handle">@GoogleLabs</span>
+    </div>
+    <div class="builder-bio">Google 最新 AI 工具与实验的所在地。</div>
+
+    <div class="tweet">
+      <div class="en">Project Genie is available for Google AI Ultra subscribers and Google AI Pro members can join the waitlist (we're letting more users off as we speak!)
+
+Try it today: https://t.co/2UNMXtCjWl</div>
+      <div class="zh">Project Genie 现已向 Google AI Ultra 订阅用户开放，Google AI Pro 会员可以加入候补名单（我们正在陆续放行更多用户！）
+
+今天就试试：（链接）</div>
+      <div class="src"><a href="https://x.com/GoogleLabs/status/2128938416318677249" target="_blank" rel="noopener">x.com/GoogleLabs/status/2128938416318677249</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">The best AI safety proposals are ones that harness the competitive dynamics of the industry rather than fight them. Tying RSI to public deployment is an elegant example of this. https://t.co/eN3gk6Ie5o</p>
-      <p class="zh">最好的 AI 安全提案，是那些善用行业竞争动态、而非与之对抗的提案。把 RSI（递归自我改进）与公开部署挂钩，就是其中一个优雅的范例。</p>
-      <div class="link"><a href="https://x.com/amasad/status/2128279527873028432" target="_blank">查看原推 →</a></div>
+      <div class="en">While building Genie 4, we partnered with filmmakers &amp; artists like Anand Gandhi (@Memewala) and Will (@BLVCKLIGHTai) to push Project Genie on real creative ideas and build a tool that works the way storytellers think.
+
+See behind-the-scenes here: https://t.co/ARf0adjQvI</div>
+      <div class="zh">在构建 Genie 4 的过程中，我们与 Anand Gandhi（@Memewala）、Will（@BLVCKLIGHTai）等电影人和艺术家合作，用真实的创意想法来打磨 Project Genie，打造一个符合讲故事者思维方式的工具。
+
+在这里查看幕后花絮：（链接）</div>
+      <div class="src"><a href="https://x.com/GoogleLabs/status/2128937977393095009" target="_blank" rel="noopener">x.com/GoogleLabs/status/2128937977393095009</a></div>
     </div>
-  </section>
+  </article>
 
   <!-- Guillermo Rauch -->
-  <section class="card">
+  <article class="card">
     <div class="builder-head">
-      <h2 class="builder-name">Guillermo Rauch <span class="builder-handle">@rauchg</span></h2>
-      <p class="builder-bio">@vercel CEO</p>
+      <span class="builder-name">Guillermo Rauch</span>
+      <span class="builder-handle">@rauchg</span>
+    </div>
+    <div class="builder-bio">@vercel CEO</div>
+
+    <div class="tweet">
+      <div class="en">https://t.co/0XcPpIskiC 2.0 is beautiful https://t.co/1E7u3garwR</div>
+      <div class="zh">（产品）2.0 太美了。（附链接）</div>
+      <div class="src"><a href="https://x.com/rauchg/status/2129077574764732546" target="_blank" rel="noopener">x.com/rauchg/status/2129077574764732546</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">We shipped AI Gateway MCP tools in Vercel MCP (e.g.: ___ and ___).
-
-For example, if your coding agent is connected to our MCP to read traces and logs, it can now also generate images.
-
-Imagine how powerful this gets once MCP Events are widely deployed, getting callbacks on image/video generation, scheduling batch AI inference…</p>
-      <p class="zh">我们在 Vercel MCP 中上线了 AI Gateway 的 MCP 工具（例如：___ 和 ___）。
-
-举例来说，如果你的编码智能体连接了我们的 MCP 来读取追踪（traces）和日志，它现在还能生成图像。
-
-想象一下，一旦 MCP Events 被广泛部署——能够接收图像/视频生成的回调、调度批量 AI 推理——这会有多强大……</p>
-      <div class="link"><a href="https://x.com/rauchg/status/2128193805446746423" target="_blank">查看原推 →</a></div>
+      <div class="en">Free tokens on ▲ AI Gateway
+Not ZDR, but it's US inference and by a major lab https://t.co/nMMl4zSFDM</div>
+      <div class="zh">▲ AI Gateway 上提供免费 token。
+不是零数据留存（ZDR），但它是美国境内的推理，且来自一家主要实验室。（附链接）</div>
+      <div class="src"><a href="https://x.com/rauchg/status/2129060506384380266" target="_blank" rel="noopener">x.com/rauchg/status/2129060506384380266</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">We’re shipping experimental native (Go) routes support in @nextjs to ease the transition into a more performant and predictable world. And the compiler is now much faster! https://t.co/03pDGFRIuQ</p>
-      <p class="zh">我们正在 @nextjs 中推出实验性的原生（Go）路由支持，以便更平滑地过渡到一个性能更强、更可预测的世界。而且编译器现在也快得多了！</p>
-      <div class="link"><a href="https://x.com/rauchg/status/2128184275874746566" target="_blank">查看原推 →</a></div>
+      <div class="en">I've found the best sushi in San Francisco</div>
+      <div class="zh">我找到了旧金山最好吃的寿司。</div>
+      <div class="src"><a href="https://x.com/rauchg/status/2129048868176507177" target="_blank" rel="noopener">x.com/rauchg/status/2129048868176507177</a></div>
     </div>
-  </section>
+  </article>
+
+  <!-- Aaron Levie -->
+  <article class="card">
+    <div class="builder-head">
+      <span class="builder-name">Aaron Levie</span>
+      <span class="builder-handle">@levie</span>
+    </div>
+    <div class="builder-bio">@box CEO——你的业务存在于内容之中，用 AI 释放它。</div>
+
+    <div class="tweet">
+      <div class="en">This is increasingly true. Companies that are primarily focused on knowledge work - software, IT, consulting, design, trading, and so on - that get started today easily have a major leg up on any traditional enterprise in their space.
+
+The way you drive workflows when agents are executing in most of the work, how you manage information so agents and people can easily work together, and even how you think about outputs and goals changes dramatically when you design a company with agents as the central driver of productivity.
+
+This today lets 10 person companies increasingly act like 100 person companies. And 1,000 person companies eventually will operate with the output of 10,000 person companies. And so on.
+
+As a result, this will change the competitive dynamics in many industries. Lots of industries will have new startups that start their companies from scratch this way, and deliver for more customers, higher quality, or at lower prices. But also you'll see adjacent players enter new categories as a result of AI allowing companies to increase their ambitions and get into spaces next to them.
+
+Going to be a very dynamic period in the coming years, but companies if they choose can totally get ahead of this. This is the work ahead for most organizations.</div>
+      <div class="zh">这越来越成为现实。那些主要专注于知识工作的公司——软件、IT、咨询、设计、交易等等——如果今天才开始，很容易就能比同领域任何传统企业领先一大截。
+
+当智能体承担了大部分工作时，你推动工作流的方式、你管理信息以便智能体和人类轻松协作的方式，甚至你对产出和目标的思考方式，都会在以智能体为生产力核心驱动力来设计公司时发生剧烈变化。
+
+这使得今天 10 人的公司越来越能像 100 人的公司那样运作。而 1000 人的公司最终将以 10000 人公司的产出运营。以此类推。
+
+因此，这将改变许多行业的竞争格局。很多行业会出现全新的初创公司，以这种方式从零起步，为更多客户提供更高质量或更低价格的服务。同时，你也会看到邻近的玩家进入新的品类，因为 AI 让公司得以提升野心、切入自身旁边的领域。
+
+未来几年将是一个非常动态的时期，但公司只要愿意，完全可以走在这一切前面。这就是大多数组织接下来的工作。</div>
+      <div class="src"><a href="https://x.com/levie/status/2129092696388354389" target="_blank" rel="noopener">x.com/levie/status/2129092696388354389</a></div>
+    </div>
+  </article>
 
   <!-- Garry Tan -->
-  <section class="card">
+  <article class="card">
     <div class="builder-head">
-      <h2 class="builder-name">Garry Tan <span class="builder-handle">@garrytan</span></h2>
-      <p class="builder-bio">President &amp; CEO @ycombinator — Founder @garryslist — Creator of GStack &amp; GBrain — designer/engineer who helps founders — SF Dem</p>
+      <span class="builder-name">Garry Tan</span>
+      <span class="builder-handle">@garrytan</span>
     </div>
+    <div class="builder-bio">@ycombinator 总裁兼 CEO——@garryslist 创始人——GStack 与 GBrain 创造者——帮助创始人的设计师/工程师——旧金山民主党人</div>
 
     <div class="tweet">
-      <p class="en">How many people who were on the Forbes Midas List top 10 could also be on the GitHub top 10 open source contributors of the month?
+      <div class="en">Zero to $80M annualized run rate in 7 months, 3 cofounders, fleet of agents
 
-Thanks for using gstack :-) https://t.co/KF6qm1CjXd</p>
-      <p class="zh">《福布斯》迈达斯榜（Midas List）前十的人里，有多少人同时也能跻身当月 GitHub 开源贡献者的前十呢？
+A new era of scale through agentmaxxing is now here https://t.co/r7JuPbuihd</div>
+      <div class="zh">从零到 8000 万美元年化营收，仅用 7 个月，3 位联合创始人，一支智能体舰队。
 
-感谢使用 gstack :-)</p>
-      <div class="link"><a href="https://x.com/garrytan/status/2128313838764544295" target="_blank">查看原推 →</a></div>
+通过"智能体最大化"实现规模化的新时代已经到来。（附链接）</div>
+      <div class="src"><a href="https://x.com/garrytan/status/2128996104624832709" target="_blank" rel="noopener">x.com/garrytan/status/2128996104624832709</a></div>
     </div>
+  </article>
+
+  <!-- Matt Turck -->
+  <article class="card">
+    <div class="builder-head">
+      <span class="builder-name">Matt Turck</span>
+      <span class="builder-handle">@mattturck</span>
+    </div>
+    <div class="builder-bio">@FirstMarkCap 风投。主持人：MAD Podcast；组织者：Data Driven NYC；作者：MAD Landscape。</div>
 
     <div class="tweet">
-      <p class="en">Yes, Codex or whatever code harness... but with frontier models unavailable to the public that are several generations farther along https://t.co/CX1jXim4jE</p>
-      <p class="zh">是的，Codex 或随便什么编码框架……但用的是比公开版本领先好几代、且不向公众开放的前沿模型。</p>
-      <div class="link"><a href="https://x.com/garrytan/status/2128295393352200618" target="_blank">查看原推 →</a></div>
+      <div class="en">Introducing Temporary Ventures https://t.co/cZThhW5jRK</div>
+      <div class="zh">隆重介绍 Temporary Ventures。（附链接）</div>
+      <div class="src"><a href="https://x.com/mattturck/status/2128970909243330820" target="_blank" rel="noopener">x.com/mattturck/status/2128970909243330820</a></div>
     </div>
-
-    <div class="tweet">
-      <p class="en">Asian Americans of NYC need to organize because the same thing that happened to Asian Americans in San Francisco under Chesa Boudin is coming for NYC.
-
-We organized, and you need to also. https://t.co/FDGgBnPhnk</p>
-      <p class="zh">纽约市的亚裔美国人需要组织起来，因为在切萨·布丁（Chesa Boudin）主政时期旧金山亚裔所遭遇的一切，正降临到纽约市。
-
-我们组织起来了，你们也需要这样做。</p>
-      <div class="link"><a href="https://x.com/garrytan/status/2128295066825625763" target="_blank">查看原推 →</a></div>
-    </div>
-  </section>
+  </article>
 
   <!-- Zara Zhang -->
-  <section class="card">
+  <article class="card">
     <div class="builder-head">
-      <h2 class="builder-name">Zara Zhang <span class="builder-handle">@zarazhangrui</span></h2>
-      <p class="builder-bio">Builder. Harvard’17. Instagram / YouTube / GitHub</p>
+      <span class="builder-name">Zara Zhang</span>
+      <span class="builder-handle">@zarazhangrui</span>
+    </div>
+    <div class="builder-bio">Builder。哈佛'17。Instagram / YouTube / GitHub 同名。</div>
+
+    <div class="tweet">
+      <div class="en">Update: I found the perfect cafe, it's happening!
+
+https://t.co/cXxRb8suIX</div>
+      <div class="zh">更新：我找到了完美的咖啡馆，活动要成行了！（附链接）</div>
+      <div class="src"><a href="https://x.com/zarazhangrui/status/2128948875327349053" target="_blank" rel="noopener">x.com/zarazhangrui/status/2128948875327349053</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">A quiz to find out your taste: which design era should you live in? https://t.co/AwpXamPwvj</p>
-      <p class="zh">一个小测试，测出你的审美品味：你该活在哪个设计年代？</p>
-      <div class="link"><a href="https://x.com/zarazhangrui/status/2128364360297005093" target="_blank">查看原推 →</a></div>
+      <div class="en">Come redesign your personal website next Sat in SF!
+
+https://t.co/YVblfit7VP</div>
+      <div class="zh">下周六来旧金山重新设计你的个人网站吧！（附链接）</div>
+      <div class="src"><a href="https://x.com/zarazhangrui/status/2128939420158169112" target="_blank" rel="noopener">x.com/zarazhangrui/status/2128939420158169112</a></div>
     </div>
-  </section>
+
+    <div class="tweet">
+      <div class="en">I'm hosting a pop-up cafe in SF next sat! This is for people who want their digital stuff to look good but aren't pro designers. Come give a makeover using a product I've been working on.
+
+No design skills required! We will provide the pastries, the coffee, and the vibes  Drop in any time from 10am to 1:30pm
+
+RSVP: https://t.co/Hmlf9yMDEI</div>
+      <div class="zh">下周六我在旧金山办一场快闪咖啡馆！这是为那些想让自己的数字内容好看、但不是专业设计师的人准备的。来用我一直在做的一款产品做一次大改造吧。
+
+无需任何设计技能！我们提供糕点、咖啡和氛围。上午 10 点到下午 1:30 之间随时来。
+
+报名：（链接）</div>
+      <div class="src"><a href="https://x.com/zarazhangrui/status/2128939130004570338" target="_blank" rel="noopener">x.com/zarazhangrui/status/2128939130004570338</a></div>
+    </div>
+  </article>
 
   <!-- Nikunj Kothari -->
-  <section class="card">
+  <article class="card">
     <div class="builder-head">
-      <h2 class="builder-name">Nikunj Kothari <span class="builder-handle">@nikunj</span></h2>
-      <p class="builder-bio">partner @fpvventures — investing in seed/A. previous: early hire @meter, @opendoor, @atlassian &amp; others. love @shimoleej</p>
+      <span class="builder-name">Nikunj Kothari</span>
+      <span class="builder-handle">@nikunj</span>
+    </div>
+    <div class="builder-bio">@fpvventures 合伙人——投资种子轮/A 轮。此前：@meter、@opendoor、@atlassian 等早期员工。爱 @shimoleej。</div>
+
+    <div class="tweet">
+      <div class="en">I have done four (lead) investments in the last two years and all of them have involved some serious miles..
+
+&gt; first was a 3 hour walk in golden gate park. and our quarterly hangouts are still hour long walks in golden gate park.
+
+&gt; second was a 2 hour car drive to tracy to experience the product at multiple locations.
+
+&gt; third was an overnight flight to NY and showing up at the founders house to convince them.
+
+&gt; fourth started out as a 90 minute argument on why this company doesn't work followed by two hours of why it does. all on the embarcadero.
+
+Even the one I did lose () was a 3 hour walk in crane cove park and followed by a hangout at the rooftop of RH.
+
+I say this not to brag but a self reflection that the best partnerships are forged over time. There is simply no substitute to deeply understanding the person, the business and the market. At least for me. You can accelerate diligence or market understanding maybe but not the feeling.
+
+It's also a good signal for me too that if I get the privilege of investing in that company I should ONLY do it if I want the privilege of spending time with them (and vice versa).
+
+And yes you often don't have the luxury of doing this when there's time pressure and deal heat. But I will often find a way to extend the same amount of time that day!</div>
+      <div class="zh">过去两年我做了四笔（领投）投资，每一笔都跑了不少路……
+
+&gt; 第一笔是在金门公园走了 3 小时。我们每季度的聚会至今仍是金门公园里一小时的散步。
+
+&gt; 第二笔是开车 2 小时去 Tracy，在多个地点体验产品。
+
+&gt; 第三笔是坐红眼航班去纽约，直接出现在创始人家里说服他们。
+
+&gt; 第四笔一开始是在 Embarcadero 长达 90 分钟的争论——为什么这家公司行不通，接着又聊了两个小时为什么行得通。
+
+甚至那笔我没投成的，也是在 Crane Cove 公园走了 3 小时，然后在 RH 的屋顶聚会。
+
+我说这些不是为了炫耀，而是自我反思：最好的合伙关系是随时间锻造出来的。深入理解这个人、这门生意和这个市场，是无可替代的。至少对我来说如此。你或许可以加速尽职调查或市场理解，但加速不了那种感觉。
+
+这对我来说也是个好信号：如果我有幸投资那家公司，我应该只在我想享有与他们共度时光的特权时才去做（反之亦然）。
+
+当然，在时间压力和交易热度下，你往往没有这样的奢侈。但我常常会想办法在当天把同等的时间补回来！</div>
+      <div class="src"><a href="https://x.com/nikunj/status/2129012237709004931" target="_blank" rel="noopener">x.com/nikunj/status/2129012237709004931</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">e/acc has cooked ecc https://t.co/5k6ZkVkLlD</p>
-      <p class="zh">e/acc 已经把 ecc 给做出来了。</p>
-      <div class="link"><a href="https://x.com/nikunj/status/2128367939468587512" target="_blank">查看原推 →</a></div>
+      <div class="en">People are still sleeping on this.
+People are still sleeping on this.
+People are still sleeping on this.
+
+Exhibit A https://t.co/EVk8sshlS3</div>
+      <div class="zh">大家还在忽视这件事。
+大家还在忽视这件事。
+大家还在忽视这件事。
+
+证据 A：（附链接）</div>
+      <div class="src"><a href="https://x.com/nikunj/status/2128917967144648760" target="_blank" rel="noopener">x.com/nikunj/status/2128917967144648760</a></div>
     </div>
-
-    <div class="tweet">
-      <p class="en">Tip for founders: you should ask your VC this before they invest. 
-
-Also, I really still can’t believe people don’t read their traces. 
-
-There’s so much alpha still in reading traces and the raw reasoning especially of open source models https://t.co/SN8HfjCv4i</p>
-      <p class="zh">给创始人的建议：在 VC 投资你之前，你应该问他们这个问题。
-
-另外，我真的仍然难以相信，大家居然不去读自己的追踪（traces）。
-
-阅读追踪、尤其是开源模型的原始推理过程，里面仍有巨大的 alpha（超额收益）。</p>
-      <div class="link"><a href="https://x.com/nikunj/status/2128331561821184437" target="_blank">查看原推 →</a></div>
-    </div>
-
-    <div class="tweet">
-      <p class="en">After years of following the , it was so fun to have @jeff_weinstein sharing his candid thoughts on all things infra. Thank you for coming! 
-
-PS: he’s even funnier IRL https://t.co/GjU2h9xW7x https://t.co/IxVJ8d8ELK</p>
-      <p class="zh">关注了这么多年之后，能让 @jeff_weinstein 坦诚分享他对基础设施方方面面的看法，真是太有意思了。感谢你的到来！
-
-PS：他本人在现实中甚至更风趣。</p>
-      <div class="link"><a href="https://x.com/nikunj/status/2128287792371503303" target="_blank">查看原推 →</a></div>
-    </div>
-  </section>
-
-  <!-- Peter Steinberger -->
-  <section class="card">
-    <div class="builder-head">
-      <h2 class="builder-name">Peter Steinberger <span class="builder-handle">@steipete</span></h2>
-      <p class="builder-bio">Polyagentmorous ClawFather. Came back from retirement to mess with AI and help a lobster take over the world. @OpenClaw</p>
-    </div>
-
-    <div class="tweet">
-      <p class="en">nature is healing https://t.co/NEeBuiy5ni</p>
-      <p class="zh">大自然正在自我修复。</p>
-      <div class="link"><a href="https://x.com/steipete/status/2128313928493195622" target="_blank">查看原推 →</a></div>
-    </div>
-  </section>
+  </article>
 
   <!-- Dan Shipper -->
-  <section class="card">
+  <article class="card">
     <div class="builder-head">
-      <h2 class="builder-name">Dan Shipper <span class="builder-handle">@danshipper</span></h2>
-      <p class="builder-bio">ceo @every | the only subscription you need to stay at the edge of AI</p>
+      <span class="builder-name">Dan Shipper</span>
+      <span class="builder-handle">@danshipper</span>
+    </div>
+    <div class="builder-bio">@every CEO | 让你站在 AI 前沿的唯一订阅。</div>
+
+    <div class="tweet">
+      <div class="en">if you're rewriting your prompts by hand every time a new model comes out, try DSPy
+
+you give it examples and a way to score the results and it writes the prompts for you
+
+@hammer_mt who runs evals at @every wrote the ultimate guide:
+https://t.co/JBIM53mxyN</div>
+      <div class="zh">如果你每次有新模型发布就手动重写提示词，试试 DSPy。
+
+你给它示例和一种给结果打分的方式，它就会替你写提示词。
+
+在 @every 负责评测的 @hammer_mt 写了终极指南：（链接）</div>
+      <div class="src"><a href="https://x.com/danshipper/status/2128932460205388143" target="_blank" rel="noopener">x.com/danshipper/status/2128932460205388143</a></div>
     </div>
 
     <div class="tweet">
-      <p class="en">Andrew Ambrosino (@ajambrosino) helped build the Codex app, and he’s the first to admit it has too much stuff in it.
+      <div class="en">What is the future of Basecamp in a world where anyone can vibe code a rough version over a weekend?
 
-That’s partly the cost of how @OpenAI builds: it ships the minute clicks internally, and because the next model can make a polished feature obsolete, Andrew says you have to hold everything loosely. Now, he says, they’re “teetering on the edge of needing to delete some stuff.”
+I put that question to Jason Fried (@jasonfried), cofounder and CEO of Basecamp. For 20+ years, Basecamp and his product methodology, Shape Up, have defined how great software gets built. Now agents are making code cheap, and projects that used to take his team six weeks can take six days. In the process, it's upending both how his team builds products and the traditional SaaS playbook itself.
 
-Andrew and I talked at Thesis: 2027, @every's conference on what great human work looks like after automation. Here’s what we covered:
+In this episode of the @Every Podcast we discuss:
 
-• Why certain features are a crutch. Features like plan mode and goal mode exist to address a gap that a model struggles to cover on its own. But newer models don't need the help. Andrew says one of the hardest parts of the job is building for the 40 million people use Codex and ChatGPT Work, knowing the next model might make the form factor outdated.
+• How one of the OG SaaS companies went all in on AI. A year ago, his team wasn't using AI to write code. Now they're rebuilding HEY from scratch as six native apps at the same time in about 10 weeks, which would have taken a year plus before. People on the support team are submitting PRs for the first time ever.
 
-• Why Dot is skeuomorphic on purpose. Like the leather-and-paper Notes app on the 2007 iPhone, an agent that acts like a coworker makes something new feel familiar. Instead of an empty box that waits for you to know what to ask, it comes to you with suggestions. (Mine reads meeting transcripts and flags the 50/50 decisions I should weigh in on.)
+• Why the SaaSpocalypse is "too broad a term." Price point matters: if you're paying $79 a month for Basecamp, there's a lot less incentive to build your own. And group software is a very different challenge, because making something for yourself is "a thousand times easier" than making something that 60 people rely on to run their business.
 
-• Getting back to fast. Because of OpenAI’s bottom-up culture, no single person approves every feature, so Andrew sometimes opens the app in production and finds a tab he's never seen. Now he wants to get the app back to being simple and fast, with every click under 100 milliseconds and the toggles out of the way.
+• Why it's harder than ever to start a software company. Jason thinks his career couldn't happen today. If you already have momentum, customers and a reputation, you're in good shape, but "it's a lot harder to merge onto the highway these days."
 
-This is a must-listen for anyone building products on models that change every three months.
+• What Shape Up looks like with agents. Appetites are a lot smaller, but the discipline needs to stay. Otherwise you end up with "suburban sprawl" in your product, when Jason wants products that feel like "tight city packages."
 
-Listen to the full conversation on The Every Podcast!
+• Moving from "what if" to "let's find out." Exploring is so cheap now that if someone at 37signals has an idea, they don't write a pitch. Jason tells them to "just go make it. And then we can look at it together."
 
-00:00 Introduction
-02:00 Why the next model can make today's product decisions obsolete
-04:06 Why OpenAI shipped Dot inside ChatGPT instead of as a standalone app
-08:05 Why agents that act like coworkers are easier to use
-10:30 How the Codex team uses a Dot to run desktop app releases
-13:47 What happens to third-party agents if everyone uses Dot
-15:29 Reducing app clutter and getting back to a fast, simple product
-17:34 The trade-offs of OpenAI's bottoms-up culture
-21:39 Why Andrew still spends time listening to users on X
-24:16 How to keep your workflows from breaking every time a new model drops https://t.co/0hbUeVNwl6</p>
-      <p class="zh">Andrew Ambrosino（@ajambrosino）参与打造了 Codex 应用，而他也是第一个承认这个应用里塞了太多东西的人。
+• Designing for two species. Agents in Basecamp are so fast and prolific that they drown out the humans in the activity view. In Jason's words: "It's almost like we're just two species working together now in the same space, and one just runs faster than the other."
 
-这在一定程度上是 @OpenAI 构建方式的代价：内部一旦点击流畅就立刻上线，而且由于下一代模型可能让某个精心打磨的功能变得过时，Andrew 说，你必须对一切都保持「松手」的态度。现在他说，他们正「摇摇欲坠地处在需要删掉一些东西的边缘」。
+This is a must-watch for anyone building software right now, and for anyone wondering whether SaaS is really over. Watch below!
 
-Andrew 和我在 Thesis: 2027 上做了对谈——这是 @every 举办的关于「自动化之后，卓越的人类工作是什么样子」的会议。以下是我们聊到的内容：
+00:00 Why Jason Fried changed his mind about AI
+05:41 How AI changed the way 37signals builds
+13:54 Designing products for humans and agents
+25:45 Building with AI—and knowing what to change
+37:30 Is the SaaSpocalypse real?
+45:42 Why group software is harder to replace
+52:04 What comes next for AI and work</div>
+      <div class="zh">在一个人人都能在周末用 vibe coding 做出粗糙版本的世界里，Basecamp 的未来是什么？
 
-• 为什么某些功能是「拐杖」。像 plan mode 和 goal mode 这样的功能，是为了弥合模型自身难以覆盖的缺口。但更新的模型并不需要这种帮助。Andrew 说，这份工作最难的部分之一，就是在为 4000 万使用 Codex 和 ChatGPT Work 的用户构建产品的同时，心里清楚下一代模型可能让整个形态变得过时。
+我把这个问题抛给了 Basecamp 联合创始人兼 CEO Jason Fried（@jasonfried）。20 多年来，Basecamp 和他的产品方法论 Shape Up 定义了优秀软件是如何被构建的。如今智能体让代码变得廉价，过去需要他团队六周完成的项目，现在六天就能完成。在这一过程中，它既颠覆了他团队构建产品的方式，也颠覆了传统 SaaS 的玩法本身。
 
-• 为什么 Dot 是刻意做成拟物化的。就像 2007 年 iPhone 上那款皮革加纸张质感的「备忘录」应用一样，一个表现得像同事的智能体，能让新事物显得熟悉。它不是一个等着你知道该问什么的空盒子，而是主动带着建议来找你。（我那个会读会议记录，并标出那些需要我参与决策的 50/50 抉择。）
+在本期 @Every Podcast 中，我们讨论了：
 
-• 回归「快」。由于 OpenAI 的自下而上文化，没有任何一个人会审批每一个功能，所以 Andrew 有时会在生产环境中打开应用，发现一个自己从没见过的标签页。现在他想让应用重新变得简单、快速，让每次点击都在 100 毫秒以内，并把各种开关收起来。
+• 一家元老级 SaaS 公司如何全面拥抱 AI。一年前，他的团队还不用 AI 写代码。现在他们正同时把 HEY 从零重建成六个原生应用，耗时约 10 周，而这在以前需要一年以上。支持团队的人第一次开始提交 PR。
 
-对于任何在「每三个月就换代」的模型上构建产品的人来说，这期节目必听。
+• 为什么"SaaSpocalypse（SaaS 末日）"是个"过于宽泛的说法"。价格点很重要：如果你每月为 Basecamp 付 79 美元，自己造一个的动力就小得多。而群体协作软件是完全不同的挑战，因为为自己做东西比做给 60 个人赖以运营业务的东西"容易一千倍"。
 
-在 The Every Podcast 收听完整对谈！
+• 为什么如今创办软件公司比以往更难。Jason 认为他的职业轨迹在今天不可能发生。如果你已经有势头、客户和声誉，你处境不错，但"如今要并上高速公路难多了"。
 
-00:00 引言
-02:00 为什么下一代模型会让今天的产品决策过时
-04:06 为什么 OpenAI 把 Dot 放进 ChatGPT，而不是做成独立应用
-08:05 为什么像同事一样行事的智能体更易用
-10:30 Codex 团队如何用 Dot 来管理桌面应用的发布
-13:47 如果人人都用 Dot，第三方智能体会怎样
-15:29 减少应用杂乱，回归快速、简单的产品
-17:34 OpenAI 自下而上文化的取舍
-21:39 为什么 Andrew 仍花时间在 X 上倾听用户
-24:16 如何让工作流不至于每次新模型发布就崩掉</p>
-      <div class="link"><a href="https://x.com/danshipper/status/2128176755274113260" target="_blank">查看原推 →</a></div>
+• 有智能体之后的 Shape Up 是什么样。胃口小了很多，但纪律必须保留。否则你的产品会变成"郊区蔓延"，而 Jason 想要的是像"紧凑城市街区"一样的产品。
+
+• 从"如果……会怎样"到"我们来试试看"。现在探索太便宜了，如果 37signals 的某个人有了想法，他们不写提案。Jason 会让他们"直接去做。然后我们一起看看。"
+
+• 为两个物种做设计。Basecamp 里的智能体又快又高产，以至于在活动视图里把人类淹没了。用 Jason 的话说："这几乎就像我们现在是两个物种在同一空间里协作，而其中一个就是跑得比另一个快。"
+
+这是当下任何做软件的人都必看的，也是任何想知道 SaaS 是否真的终结的人都必看的。请看下方！
+
+00:00 为什么 Jason Fried 改变了对 AI 的看法
+05:41 AI 如何改变了 37signals 的构建方式
+13:54 为人类和智能体设计产品
+25:45 用 AI 构建——以及知道该改变什么
+37:30 SaaS 末日是真的吗？
+45:42 为什么群体协作软件更难被替代
+52:04 AI 与工作的下一步</div>
+      <div class="src"><a href="https://x.com/danshipper/status/2128905274945872095" target="_blank" rel="noopener">x.com/danshipper/status/2128905274945872095</a></div>
     </div>
-  </section>
+  </article>
 
   <!-- Aditya Agarwal -->
-  <section class="card">
+  <article class="card">
     <div class="builder-head">
-      <h2 class="builder-name">Aditya Agarwal <span class="builder-handle">@adityaag</span></h2>
-      <p class="builder-bio">General Partner @SPC, Co-Founder @Bevel_Health | Ex: Early Eng @facebook, CTO @Dropbox, Board @Flipkart | Optimist, Builder</p>
+      <span class="builder-name">Aditya Agarwal</span>
+      <span class="builder-handle">@adityaag</span>
     </div>
+    <div class="builder-bio">@SPC 普通合伙人，@Bevel_Health 联合创始人 | 曾任：@facebook 早期工程师、@Dropbox CTO、@Flipkart 董事 | 乐观主义者，Builder。</div>
 
     <div class="tweet">
-      <p class="en">Very excited to welcome @HMadan_24 to @spc as a partner. https://t.co/l8rUwFEYbk</p>
-      <p class="zh">非常激动地欢迎 @HMadan_24 加入 @spc 成为合伙人。</p>
-      <div class="link"><a href="https://x.com/adityaag/status/2128084519899341085" target="_blank">查看原推 →</a></div>
+      <div class="en">Proud!!!! https://t.co/JxIwGwUrt5</div>
+      <div class="zh">骄傲！！！（附链接）</div>
+      <div class="src"><a href="https://x.com/adityaag/status/2128900194662277348" target="_blank" rel="noopener">x.com/adityaag/status/2128900194662277348</a></div>
     </div>
-  </section>
+  </article>
 
-  <!-- Sam Altman -->
-  <section class="card">
-    <div class="builder-head">
-      <h2 class="builder-name">Sam Altman <span class="builder-handle">@sama</span></h2>
-      <p class="builder-bio">The mission of OpenAI is to ensure that AGI benefits all of humanity</p>
-    </div>
+  <!-- Podcast -->
+  <h2 class="section-title">播客</h2>
 
-    <div class="tweet">
-      <p class="en">Dots come to Plus today! And the EU.
+  <article class="podcast">
+    <div class="pod-name">Latent Space</div>
+    <h3>Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel &amp; Hugh Wimberly</h3>
+    <div class="pod-sub">深入 Ode：Anthropic 的 15 亿美元 AI 服务赌注 | 嘉宾：Eddie Siegel &amp; Hugh Wimberly · <a href="https://www.youtube.com/watch?v=KpqDOP3YoTo" target="_blank" rel="noopener">观看原视频</a></div>
 
-Also a redesign of the ChatGPT app I like much better. https://t.co/OvL062Dp7C</p>
-      <p class="zh">「小圆点」今天登陆 Plus！还有欧盟。
-
-另外还有一次我非常喜欢的 ChatGPT 应用改版。</p>
-      <div class="link"><a href="https://x.com/sama/status/2128248766792618217" target="_blank">查看原推 →</a></div>
-    </div>
-  </section>
-
-  <!-- Claude -->
-  <section class="card">
-    <div class="builder-head">
-      <h2 class="builder-name">Claude <span class="builder-handle">@claudeai</span></h2>
-      <p class="builder-bio">Claude is an AI assistant built by @anthropicai to be safe, accurate, and secure. Talk to Claude on https://t.co/ZhTwG8d</p>
+    <div class="point">
+      <div class="en">Forward Deployed Engineering is the fastest growing tech job sector — and quality FDE is both very hard and very valuable.</div>
+      <div class="zh">前置部署工程（FDE）是增长最快的技术岗位领域——而高质量的 FDE 既非常困难、又非常有价值。</div>
     </div>
 
-    <div class="tweet">
-      <p class="en">New Claude models will be available as they launch in AWS Regions, with availability varying by geography.
-
-Read more: https://t.co/HA1UdeTXOa</p>
-      <p class="zh">新的 Claude 模型将在发布时于 AWS 各区域同步上线，具体可用性因地域而异。
-
-了解更多：https://t.co/HA1UdeTXOa</p>
-      <div class="link"><a href="https://x.com/claudeai/status/2128280617129275698" target="_blank">查看原推 →</a></div>
+    <div class="point">
+      <div class="en">The full story of Ode with Anthropic: from founding to raising $1.5B from Ant, Blackstone, Hellman &amp; Friedman, Goldman Sachs and others.</div>
+      <div class="zh">Ode 与 Anthropic 的完整故事：从创立到从 Ant、Blackstone、Hellman &amp; Friedman、高盛等募集 15 亿美元。</div>
     </div>
 
-    <div class="tweet">
-      <p class="en">Claude is now available on premises through AWS AI Factories in approved geographies.
-
-Organizations can run Claude in their own data centers, so prompts and outputs stay in their data centers. AWS builds and runs the infrastructure. https://t.co/kIU2FmeAFt</p>
-      <p class="zh">在获批的地域，Claude 现已可通过 AWS AI Factories 以本地部署方式使用。
-
-组织可以在自己的数据中心内运行 Claude，因此提示词和输出都留在其数据中心内。基础设施由 AWS 负责构建和运营。</p>
-      <div class="link"><a href="https://x.com/claudeai/status/2128280613883162826" target="_blank">查看原推 →</a></div>
+    <div class="point">
+      <div class="en">A ~100-person team building a services business — and why that structure changes the economics of AI delivery.</div>
+      <div class="zh">一支约 100 人的团队构建服务型业务——以及这种结构如何改变 AI 交付的经济学。</div>
     </div>
 
-    <div class="tweet">
-      <p class="en">A look inside Sydney’s @garvaninstitute, where scientists are working with Claude to understand what causes disease and develop new medicines. https://t.co/ppSuzR7DvZ</p>
-      <p class="zh">走进悉尼的 @garvaninstitute，科学家们正与 Claude 合作，探究疾病的成因并开发新药。</p>
-      <div class="link"><a href="https://x.com/claudeai/status/2128148913991397700" target="_blank">查看原推 →</a></div>
+    <div class="point">
+      <div class="en">This is the first podcast Ode has ever done with Anthropic, revealing closely held details of the business.</div>
+      <div class="zh">这是 Ode 与 Anthropic 合作的史上第一档播客，披露了这项业务此前严密保守的细节。</div>
     </div>
-  </section>
-
-  <!-- Podcasts -->
-  <section class="podcast-section">
-    <h2 class="section-title">播客</h2>
-
-    <div class="card">
-      <p class="podcast-name">Latent Space</p>
-      <h3 class="podcast-title">Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant</h3>
-      <p class="podcast-url"><a href="https://www.youtube.com/watch?v=lOqm7UGEbwo" target="_blank">youtube.com/watch?v=lOqm7UGEbwo</a></p>
-
-      <p class="podcast-desc-en">Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant</p>
-      <p class="podcast-desc-zh">为什么大语言模型可能先掌握科学方法，再掌握生物学 —— 对话 Octant 的 Sri Kosuri。</p>
-    </div>
-  </section>
+  </article>
 
   <footer class="footer">
-    由 AI Daily Bot 自动生成 · 每日 10:00 (北京时间)
+    由 AI Daily Bot 自动生成 · 每日 10:00（北京时间）
   </footer>
 
 </div>
