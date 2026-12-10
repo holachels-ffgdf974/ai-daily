@@ -3,532 +3,725 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 日报 · 2026年12月09日</title>
+<title>AI 日报 · 2026年12月10日</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { box-sizing: border-box; }
   body {
+    margin: 0;
+    padding: 0;
     background: #fafaf8;
     color: #1a1a1a;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    line-height: 1.65;
+    line-height: 1.7;
+    font-size: 16px;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap {
+  .container {
     max-width: 680px;
     margin: 0 auto;
-    padding: 64px 32px 48px;
+    padding: 56px 28px 80px;
   }
   /* Masthead */
   .masthead {
     text-align: center;
-    margin-bottom: 56px;
+    padding-bottom: 40px;
+    margin-bottom: 48px;
+    border-bottom: 1px solid #e8e8e4;
   }
   .masthead .date {
     font-size: 13px;
     letter-spacing: 0.14em;
-    text-transform: uppercase;
     color: #6b6b6b;
-    margin-bottom: 14px;
-  }
-  .masthead h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 46px;
-    font-weight: normal;
-    letter-spacing: 0.02em;
-    color: #1a1a1a;
+    text-transform: uppercase;
     margin-bottom: 18px;
   }
-  .masthead h1 span {
-    display: inline-block;
-    border-bottom: 3px solid #8b5e3c;
-    padding-bottom: 6px;
+  .masthead h1 {
+    font-family: Georgia, "Songti SC", serif;
+    font-size: 46px;
+    font-weight: 700;
+    margin: 0 0 20px;
+    letter-spacing: 0.02em;
+    color: #1a1a1a;
   }
-  .masthead .stats {
+  .masthead h1 .accent {
+    border-bottom: 3px solid #8b5e3c;
+    padding-bottom: 4px;
+  }
+  .masthead .summary {
     font-size: 14px;
     color: #6b6b6b;
+    line-height: 1.9;
   }
-  .masthead .stats b {
+  .masthead .summary span {
     color: #8b5e3c;
     font-weight: 600;
   }
-  /* Section label */
-  .section-label {
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #8b5e3c;
-    margin: 48px 0 20px;
-    padding-left: 2px;
-  }
-  /* Builder card */
+  /* Cards */
   .card {
     background: #ffffff;
     border: 1px solid #e8e8e4;
     border-radius: 8px;
-    padding: 28px 28px 12px;
-    margin-bottom: 24px;
+    padding: 30px 30px 12px;
+    margin-bottom: 32px;
   }
   .builder-head {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 4px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #f0f0ec;
   }
   .builder-name {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 21px;
-    font-weight: bold;
+    font-size: 19px;
+    font-weight: 700;
     color: #1a1a1a;
   }
   .builder-handle {
     font-size: 14px;
-    color: #8b5e3c;
+    color: #2c6bae;
+    font-weight: 400;
+    margin-left: 6px;
   }
   .builder-bio {
-    font-size: 13px;
+    font-size: 13.5px;
     color: #6b6b6b;
-    margin-bottom: 20px;
-    line-height: 1.55;
+    margin-top: 6px;
   }
-  /* Tweet */
+  /* Tweets */
   .tweet {
     border-left: 3px solid #e8e0d0;
     background: #fdfdfb;
-    padding: 16px 18px;
-    margin-bottom: 18px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
     border-radius: 0 6px 6px 0;
   }
   .tweet .en {
-    font-size: 15px;
+    font-size: 14.5px;
     color: #1a1a1a;
-    margin-bottom: 10px;
-    white-space: pre-line;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
   .tweet .zh {
-    font-size: 14px;
-    color: #4a4a4a;
-    margin-bottom: 12px;
-    white-space: pre-line;
+    font-size: 14.5px;
+    color: #6b6b6b;
+    line-height: 1.7;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #ececE6;
+  }
+  .tweet .zh::before {
+    content: "译";
+    display: inline-block;
+    font-size: 10px;
+    color: #8b5e3c;
+    border: 1px solid #e8e0d0;
+    border-radius: 3px;
+    padding: 0 4px;
+    margin-right: 6px;
+    vertical-align: 1px;
   }
   .tweet .link {
+    display: inline-block;
+    margin-top: 12px;
     font-size: 12.5px;
     color: #2c6bae;
     text-decoration: none;
-    word-break: break-all;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
   }
   .tweet .link:hover {
-    text-decoration: underline;
+    border-bottom-color: #2c6bae;
   }
   /* Podcast */
-  .podcast-title {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 19px;
-    font-weight: bold;
-    margin-bottom: 6px;
+  .section-title {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 56px 0 28px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #8b5e3c;
+    display: inline-block;
   }
-  .podcast-meta {
+  .podcast-card {
+    background: #ffffff;
+    border: 1px solid #e8e8e4;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 32px;
+  }
+  .podcast-show {
     font-size: 13px;
-    color: #6b6b6b;
-    margin-bottom: 18px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8b5e3c;
+    font-weight: 600;
+    margin-bottom: 8px;
   }
-  .podcast-meta a {
+  .podcast-title {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .podcast-title-zh {
+    font-size: 15px;
+    color: #6b6b6b;
+    margin-bottom: 20px;
+  }
+  .podcast-link {
+    display: inline-block;
+    font-size: 13px;
     color: #2c6bae;
     text-decoration: none;
+    margin-bottom: 22px;
   }
-  .podcast-meta a:hover { text-decoration: underline; }
-  /* Footer */
-  .footer {
-    text-align: center;
-    font-size: 12.5px;
+  .podcast-link:hover { text-decoration: underline; }
+  .podcast-note {
+    font-size: 13.5px;
     color: #6b6b6b;
-    margin-top: 56px;
-    padding-top: 24px;
+    line-height: 1.8;
+    padding-top: 18px;
+    border-top: 1px solid #f0f0ec;
+  }
+  /* Footer */
+  footer {
+    text-align: center;
+    margin-top: 64px;
+    padding-top: 28px;
     border-top: 1px solid #e8e8e4;
-    letter-spacing: 0.04em;
+    font-size: 13px;
+    color: #6b6b6b;
+    line-height: 1.9;
   }
   @media (max-width: 600px) {
-    .wrap { padding: 40px 18px 36px; }
+    .container { padding: 36px 18px 60px; }
     .masthead h1 { font-size: 34px; }
-    .card { padding: 22px 18px 8px; }
-    .tweet { padding: 14px 14px; }
+    .card, .podcast-card { padding: 22px 18px 8px; }
+    .podcast-card { padding-bottom: 22px; }
+    .tweet { padding: 14px 15px; }
+    .section-title { font-size: 22px; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="container">
 
   <header class="masthead">
-    <div class="date">2026年12月09日 · 星期三</div>
-    <h1><span>AI 日报</span></h1>
-    <div class="stats">今日收录 <b>12</b> 位 Builder · <b>28</b> 条推文 · <b>1</b> 期播客</div>
+    <div class="date">2026年12月10日 星期四</div>
+    <h1><span class="accent">AI 日报</span></h1>
+    <div class="summary">
+      今日收录 <span>15</span> 位 Builder · <span>24</span> 条推文 · <span>1</span> 期播客
+    </div>
   </header>
 
-  <div class="section-label">Builders &amp; Tweets</div>
-
   <!-- Swyx -->
-  <div class="card">
+  <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Swyx</span>
-      <span class="builder-handle">@swyx</span>
-    </div>
-    <div class="builder-bio">以刻意、强度、正直与疯狂去实现抱负。关联项目：@smol_ai、@cognition、@tempora</div>
-
-    <div class="tweet">
-      <div class="en">https://t.co/BOSTXXAXTP</div>
-      <div class="zh">https://t.co/BOSTXXAXTP</div>
-      <a class="link" href="https://x.com/swyx/status/2130510737986703470" target="_blank">x.com/swyx/status/2130510737986703470</a>
+      <div class="builder-name">Swyx <span class="builder-handle">@swyx</span></div>
+      <div class="builder-bio">以刻意、强度、正直与疯狂去实现抱负。关联：@smol_ai · @cognition · @tempora</div>
     </div>
 
     <div class="tweet">
-      <div class="en">welcome to stage 5 of the simulation: from virtualized reality to post reality</div>
-      <div class="zh">欢迎来到模拟世界的第五阶段：从虚拟化现实走向后现实。</div>
-      <a class="link" href="https://x.com/swyx/status/2130506787489186256" target="_blank">x.com/swyx/status/2130506787489186256</a>
+      <div class="en">you think you know what visual perception is and then you see the vision banana examples here where you could honestly make a case for either direction (and more; as open ended as intelligence is)</div>
+      <div class="zh">你以为自己懂什么是视觉感知，然后你看到这里的"视觉香蕉"案例——老实说，两个方向你都能讲出道理（甚至更多，因为这件事和智能本身一样开放无边）。</div>
+      <a class="link" href="https://x.com/swyx/status/2130672517320949942" target="_blank" rel="noopener">查看原推 →</a>
     </div>
 
     <div class="tweet">
-      <div class="en">notable bench i wasnt aware of</div>
-      <div class="zh">一个我之前没注意到的值得关注的 benchmark。</div>
-      <a class="link" href="https://x.com/swyx/status/2130346482004091366" target="_blank">x.com/swyx/status/2130346482004091366</a>
+      <div class="en">kind of a cool ranking but we dont do as well as we should given our focus on engineers</div>
+      <div class="zh">这个榜单挺酷的，但考虑到我们专注服务工程师群体，我们的表现本应更好一些。</div>
+      <a class="link" href="https://x.com/swyx/status/2130668728190894114" target="_blank" rel="noopener">查看原推 →</a>
     </div>
-  </div>
+
+    <div class="tweet">
+      <div class="en">There's been a big Apple podcasts algo update recently that reranks pods by listening patterns and completion rates - they recently took down their page prioritizing "new follows" which were gamed to shit.
+
+This cleared out a lot of obvious junk - "Tomorrow, Today by Shekhar Natarajan" used to be the #1 technology podcast in the US - and even took us down a few notches but overall the new rankings now look much better for a broad based ranking of show quality and influence among tech obsessed people.
+
+shoutout to @nlw for consistent daily execution that somehow beat @lexfridman, and kudos to @eriktorenberg for gaining a few points in the top 10, and @TBPN beating @dwarkesh_sp and @lennysan somehow.
+
+In the second page, @latentspacepod now beats our friends at @Last_Week_in_AI, @syntaxfm and @ycombinator. All great pods i follow for AI news and interviews! different parts of the elephant</div>
+      <div class="zh">Apple Podcasts 最近做了一次重大的算法更新，按收听模式和完播率重新排序节目——他们下架了此前以"新增关注"为优先的页面，而这个指标早就被刷得离谱。
+
+这次更新清掉了大量显而易见的垃圾内容——"Tomorrow, Today by Shekhar Natarajan"曾经是美国排名第一的科技播客——虽然也让我们掉了几个名次，但总体来看，新排名在衡量节目质量和科技圈影响力方面好多了。
+
+给 @nlw 点个赞，日更执行得极其稳定，居然超过了 @lexfridman；也恭喜 @eriktorenberg 在 Top 10 里又涨了几分，以及 @TBPN 不知怎么就超过了 @dwarkesh_sp 和 @lennysan。
+
+翻到第二页，@latentspacepod 现在超过了我们的朋友 @Last_Week_in_AI、@syntaxfm 和 @ycombinator。这些都是我追 AI 新闻和访谈时听的优秀节目！大家只是摸到了大象的不同部位。</div>
+      <a class="link" href="https://x.com/swyx/status/2130639720166404205" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+  </article>
 
   <!-- Josh Woodward -->
-  <div class="card">
+  <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Josh Woodward</span>
-      <span class="builder-handle">@joshwoodward</span>
-    </div>
-    <div class="builder-bio">副总裁，@Google / @GoogleLabs / @GeminiApp / @GoogleAIStudio</div>
-
-    <div class="tweet">
-      <div class="en">An image experience made by people who make images</div>
-      <div class="zh">一个由真正做图像的人打造的图像体验。</div>
-      <a class="link" href="https://x.com/joshwoodward/status/2130430619574542407" target="_blank">x.com/joshwoodward/status/2130430619574542407</a>
+      <div class="builder-name">Josh Woodward <span class="builder-handle">@joshwoodward</span></div>
+      <div class="builder-bio">Google 副总裁 · @GoogleLabs · @GeminiApp · @GoogleAIStudio</div>
     </div>
 
     <div class="tweet">
-      <div class="en">So amazing team up with all of you!</div>
-      <div class="zh">能和大家一起合作，真是太棒了！</div>
-      <a class="link" href="https://x.com/joshwoodward/status/2130413862252097937" target="_blank">x.com/joshwoodward/status/2130413862252097937</a>
+      <div class="en">This is crazy</div>
+      <div class="zh">这也太疯狂了。</div>
+      <a class="link" href="https://x.com/joshwoodward/status/2130769342522638603" target="_blank" rel="noopener">查看原推 →</a>
     </div>
+  </article>
 
-    <div class="tweet">
-      <div class="en">Nano Banana 3 x Flow = raw power for creatives
-
-Our best model yet:
-+ transparency (top request)
-+ object segmentation (my fav)
-+ font color, style, control
-+ drag-to-move
-+ annotate-to-edit
-+ visual understanding</div>
-      <div class="zh">Nano Banana 3 × Flow = 为创作者注入的原始动力
-
-我们迄今最强的模型：
-+ 透明通道（呼声最高的需求）
-+ 对象分割（我的最爱）
-+ 字体颜色、样式与控制
-+ 拖拽移动
-+ 标注即编辑
-+ 视觉理解</div>
-      <a class="link" href="https://x.com/joshwoodward/status/2130413153288876277" target="_blank">x.com/joshwoodward/status/2130413153288876277</a>
-    </div>
-  </div>
-
-  <!-- Thibault Sottiaux -->
-  <div class="card">
+  <!-- Boris Cherny -->
+  <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Thibault Sottiaux</span>
-      <span class="builder-handle">@thsottiaux</span>
+      <div class="builder-name">Boris Cherny <span class="builder-handle">@bcherny</span></div>
+      <div class="builder-bio">Claude @anthropicai</div>
     </div>
-    <div class="builder-bio">Codex &amp; ChatGPT @OpenAI</div>
 
     <div class="tweet">
-      <div class="en">Someone said "big" on slack, and I agree</div>
-      <div class="zh">有人在 Slack 上说了句「大」，我同意。</div>
-      <a class="link" href="https://x.com/thsottiaux/status/2130209164953841732" target="_blank">x.com/thsottiaux/status/2130209164953841732</a>
+      <div class="en">In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked.
+
+I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times.
+
+I'm not sure where this all goes, but I'm hopeful.</div>
+      <div class="zh">2024 年，我让 Sonnet 3.5 给我画一个火腿三明治和一杯咖啡。这是它画出来的东西，我当时简直不敢相信它居然能成。
+
+我为《纽约时报》写了一篇文章，讲那个三明治、我祖父的打孔卡，以及我认为 AI 将走向何方。
+
+我不确定这一切会走向哪里，但我心怀希望。</div>
+      <a class="link" href="https://x.com/bcherny/status/2130776914809979363" target="_blank" rel="noopener">查看原推 →</a>
     </div>
-  </div>
+  </article>
 
   <!-- Peter Yang -->
-  <div class="card">
+  <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Peter Yang</span>
-      <span class="builder-handle">@petergyang</span>
-    </div>
-    <div class="builder-bio">为忙碌的人提供实用的 AI 教程与访谈 | 在 https://t.co/6VAA6p81x6 获取我的 AI 技巧与指南</div>
-
-    <div class="tweet">
-      <div class="en">Just want to retweet and say Jim is awesome and I loved working with him at Roblox</div>
-      <div class="zh">只是想转发一下，Jim 很棒，我很喜欢在 Roblox 和他共事。</div>
-      <a class="link" href="https://x.com/petergyang/status/2130494815628644565" target="_blank">x.com/petergyang/status/2130494815628644565</a>
+      <div class="builder-name">Peter Yang <span class="builder-handle">@petergyang</span></div>
+      <div class="builder-bio">面向忙碌人群的实用 AI 教程与访谈 | 最佳 AI 技能与指南见 petergyang.com</div>
     </div>
 
     <div class="tweet">
-      <div class="en">"I rise today to honor the life of Jia Cai Jacky Liang. Jacky came to this country in pursuit of the American dream.
+      <div class="en">The bottleneck for product development now isn't code, it's human attention.
 
-As a chef he worked six days a week for over 11 hours a day to provide for his wife, son, and mom who still does not know of his death.
+I think there's been too much focus on shipping 1,000+ PRs and (yes) software factories. I love how @karrisaarinen's Orbit keynote focuses instead on the hard questions that haven't gotten any easier to answer:
 
-But Jacky had dreams of his own too. He was preparing to open a food truck, studying English in hopes of one day becoming a US citizen, and looking forward to visiting family in China this December.
+→ Why was this made?
+→ Does it solve anyone's problem?
+→ Does it make the product better?
+→ How do we know?</div>
+      <div class="zh">如今产品开发的瓶颈不再是代码，而是人的注意力。
 
-Those dreams were shattered by a senseless act of violence which was felt not only by his loved ones and Asian New Yorkers but in diverse communities across the nation who saw themselves in Jacky."
+我觉得大家对"提交 1000+ 个 PR"和（没错）"软件工厂"的关注过头了。我很喜欢 @karrisaarinen 在 Orbit 主题演讲中的做法——转而聚焦那些始终没有变得更容易回答的难题：
 
-Heartbreaking. Rest in peace Jacky</div>
-      <div class="zh">「今天我起身发言，以纪念梁家财（Jacky Liang）的一生。Jacky 来到这个国家，追寻美国梦。
-
-作为一名厨师，他每周工作六天、每天超过 11 个小时，供养他的妻子、儿子，以及至今仍不知道他已离世的母亲。
-
-但 Jacky 也有自己的梦想。他正准备开一辆餐车，学习英语，希望有朝一日成为美国公民，并期待今年 12 月回中国探亲。
-
-这些梦想被一场毫无意义的暴力击碎——不仅他的亲人和亚裔纽约人感同身受，全美各地多元社区的人们也在 Jacky 身上看到了自己。」
-
-令人心碎。愿 Jacky 安息。</div>
-      <a class="link" href="https://x.com/petergyang/status/2130488033212596679" target="_blank">x.com/petergyang/status/2130488033212596679</a>
+→ 为什么要做这个？
+→ 它解决了谁的问题？
+→ 它让产品变得更好了吗？
+→ 我们怎么知道？</div>
+      <a class="link" href="https://x.com/petergyang/status/2130828048664871185" target="_blank" rel="noopener">查看原推 →</a>
     </div>
 
     <div class="tweet">
-      <div class="en">Before AI: Too many meetings, too many docs, not enough shipping.
+      <div class="en">Here's my Claude profile with all 5 artifacts that I built over the weekend:
 
-After AI: Agents and teams shipping nonstop, and many leaders have no idea what's going out the door.</div>
-      <div class="zh">AI 之前：会议太多、文档太多、交付太少。
+1. Dynamic slides — Create and edit beautiful HTML slides that look better than PowerPoint
+2. 3D greeting card — Send a 3D holiday card to your loved ones with a custom message and photo.
+3. Year in review — Create a Year in Review based on all your Claude chats. Private to you only.
+4. 3D space pinball — What can I say I miss the old Windows 95 space pinball game.
+5. Turbo tails kart racer — A super fun kart racer complete with 4 tracks, power-ups, and more.
 
-AI 之后：Agent 与团队不停交付，而许多管理者根本不知道到底有什么被推出去了。</div>
-      <a class="link" href="https://x.com/petergyang/status/2130426069107019928" target="_blank">x.com/petergyang/status/2130426069107019928</a>
+If you like these artifacts, please ⭐️ them so more people can find them.
+
+Watch my new tutorial that covers how I built them here.</div>
+      <div class="zh">这是我的 Claude 个人主页，包含我整个周末做的 5 个 artifact：
+
+1. 动态幻灯片——创建和编辑漂亮的 HTML 幻灯片，比 PowerPoint 好看得多
+2. 3D 贺卡——给亲友寄一张带自定义留言和照片的 3D 节日贺卡
+3. 年度回顾——基于你所有 Claude 对话生成年度回顾，仅你本人可见
+4. 3D 太空弹球——怎么说呢，我就是想念 Windows 95 那款老太空弹球
+5. Turbo Tails 卡丁车——超好玩的卡丁车游戏，含 4 条赛道、道具强化等
+
+如果你喜欢这些 artifact，请给它们点 ⭐️，让更多人能找到。
+
+观看我的新教程，了解我是如何构建它们的。</div>
+      <a class="link" href="https://x.com/petergyang/status/2130769744773132656" target="_blank" rel="noopener">查看原推 →</a>
     </div>
-  </div>
+
+    <div class="tweet">
+      <div class="en">Check out my new Claude profile page with my artifacts here. Please ⭐️ my artifacts if you find them useful or fun to play with.
+
+If you're an Ultra subscriber, claim your profile handle here.</div>
+      <div class="zh">来看看我新的 Claude 个人主页，上面有我的 artifact。如果你觉得它们有用或好玩，请点 ⭐️。
+
+如果你是 Ultra 订阅用户，可以在这里认领你的个人主页用户名。</div>
+      <a class="link" href="https://x.com/petergyang/status/2130746135551914223" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+  </article>
 
   <!-- Nan Yu -->
-  <div class="card">
+  <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Nan Yu</span>
-      <span class="builder-handle">@thenanyu</span>
+      <div class="builder-name">Nan Yu <span class="builder-handle">@thenanyu</span></div>
+      <div class="builder-bio">codex @openai，此前任职 @linear</div>
     </div>
-    <div class="builder-bio">codex @openai，曾任职 @linear</div>
 
     <div class="tweet">
-      <div class="en">as agents get smarter, software should get dumber. the biggest test of incumbents is whether they are willing to drop features that were loved by legacy users</div>
-      <div class="zh">随着 Agent 越来越聪明，软件应该越来越「笨」。对现有玩家最大的考验，是他们是否愿意砍掉那些被老用户喜爱的功能。</div>
-      <a class="link" href="https://x.com/thenanyu/status/2130479161462673828" target="_blank">x.com/thenanyu/status/2130479161462673828</a>
+      <div class="en">TIL I dont have a real job</div>
+      <div class="zh">今天才知道，原来我没有一份真正的工作。</div>
+      <a class="link" href="https://x.com/thenanyu/status/2130568202547839252" target="_blank" rel="noopener">查看原推 →</a>
     </div>
-  </div>
+  </article>
 
-  <!-- Amjad Masad -->
-  <div class="card">
+  <!-- Amanda Askell -->
+  <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Amjad Masad</span>
-      <span class="builder-handle">@amasad</span>
-    </div>
-    <div class="builder-bio">@replit CEO，文明主义者</div>
-
-    <div class="tweet">
-      <div class="en">Archives from the singularity:</div>
-      <div class="zh">来自奇点的档案：</div>
-      <a class="link" href="https://x.com/amasad/status/2130539216480391326" target="_blank">x.com/amasad/status/2130539216480391326</a>
+      <div class="builder-name">Amanda Askell <span class="builder-handle">@AmandaAskell</span></div>
+      <div class="builder-bio">哲学家与伦理学家，在 @AnthropicAI 努力让 AI 变得善良。个人账号，所有观点都来自我的训练数据。</div>
     </div>
 
     <div class="tweet">
-      <div class="en">The Mechanical Turk</div>
-      <div class="zh">机械土耳其人。</div>
-      <a class="link" href="https://x.com/amasad/status/2130353443886035236" target="_blank">x.com/amasad/status/2130353443886035236</a>
+      <div class="en">I think we should jointly agree to a moratorium on all personal and interpersonal problems until this whole AI thing is sorted.</div>
+      <div class="zh">我觉得我们应该共同约定：在 AI 这摊事彻底理清之前，暂停处理一切个人问题和人际关系问题。</div>
+      <a class="link" href="https://x.com/AmandaAskell/status/2130754218630041755" target="_blank" rel="noopener">查看原推 →</a>
     </div>
-
-    <div class="tweet">
-      <div class="en">"Knuth has paid out checks for $2.56 for every error reported in his books. Uncovering a single rare mistake and receiving one of these payments was a badge of honor for a select group of computer science students. From about May of this year, instead of the usual trickle, Knuth started receiving more and more emails. One had 17 errors attached, another 91 errors. Then over two hundred. He's had to suspend his bounty, so he can actually work on anything but errors in his own past."</div>
-      <div class="zh">「Knuth 为他书中每报告一个错误就支付 2.56 美元支票。发现一处罕见错误并收到其中一笔付款，曾是少数计算机科学学生引以为荣的荣誉勋章。但从今年大约 5 月起，原本涓涓细流般的来信变成了越来越多的邮件。一封附了 17 个错误，另一封 91 个，然后超过两百个。他不得不暂停这项悬赏，好让自己能真正去做点别的事，而不是一直处理自己过去的错误。」</div>
-      <a class="link" href="https://x.com/amasad/status/2130330124990222784" target="_blank">x.com/amasad/status/2130330124990222784</a>
-    </div>
-  </div>
+  </article>
 
   <!-- Guillermo Rauch -->
-  <div class="card">
+  <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Guillermo Rauch</span>
-      <span class="builder-handle">@rauchg</span>
-    </div>
-    <div class="builder-bio">@vercel CEO</div>
-
-    <div class="tweet">
-      <div class="en">The best is yet to come. You've heard that before, because of our incredible collective progress over the past 100+ years. What's different now is just how much faster the best will come.</div>
-      <div class="zh">最好的尚未到来。你以前也听过这句话，因为过去 100 多年我们取得了惊人的集体进步。而如今不同之处在于——「最好的」会来得快得多。</div>
-      <a class="link" href="https://x.com/rauchg/status/2130417230668325326" target="_blank">x.com/rauchg/status/2130417230668325326</a>
+      <div class="builder-name">Guillermo Rauch <span class="builder-handle">@rauchg</span></div>
+      <div class="builder-bio">@vercel CEO</div>
     </div>
 
     <div class="tweet">
-      <div class="en">Jolly release</div>
-      <div class="zh">愉快的发布。</div>
-      <a class="link" href="https://x.com/rauchg/status/2130386270778225064" target="_blank">x.com/rauchg/status/2130386270778225064</a>
+      <div class="en">Apple has joined Google Chrome in deprecating ECDSA P-256 keys for certificate authorities (CAs) on a very short timeline: Mar 15, 2027.
+
+After that date, Apple devices trying to visit affected websites (or connect from iOS/macOS apps) will hit a security error and refuse to connect, just like Chrome.
+
+Vercel is already rolling out P-384 certs automatically to have you covered well before this date.
+
+Guidance on vercel.com has been updated. h/t @MartinShkreli</div>
+      <div class="zh">Apple 已加入 Google Chrome 的行列，将在非常短的时间线内弃用证书颁发机构（CA）的 ECDSA P-256 密钥：2027 年 3 月 15 日。
+
+该日期之后，Apple 设备访问受影响网站（或从 iOS/macOS 应用发起连接）时会遇到安全错误并拒绝连接，与 Chrome 一致。
+
+Vercel 已在自动推出 P-384 证书，确保在这一天到来之前就为你做好准备。
+
+vercel.com 上的相关指南已更新。感谢 @MartinShkreli 提示。</div>
+      <a class="link" href="https://x.com/rauchg/status/2130844732251324793" target="_blank" rel="noopener">查看原推 →</a>
     </div>
 
     <div class="tweet">
-      <div class="en">Kimi mogged Kimi</div>
-      <div class="zh">Kimi 把 Kimi 比下去了。</div>
-      <a class="link" href="https://x.com/rauchg/status/2130362496536260747" target="_blank">x.com/rauchg/status/2130362496536260747</a>
+      <div class="en">Excited to partner with @GoogleAI to bring, quite literally, the best AI available today to v0.
+
+Bring your Google AI Ultra subscription:
+① curl -fsSL … | bash
+② Run /…</div>
+      <div class="zh">很高兴与 @GoogleAI 合作，把当下几乎可以说是最强的 AI 带到 v0 上。
+
+带上你的 Google AI Ultra 订阅：
+① curl -fsSL … | bash
+② 运行 /…</div>
+      <a class="link" href="https://x.com/rauchg/status/2130797506183467454" target="_blank" rel="noopener">查看原推 →</a>
     </div>
-  </div>
+
+    <div class="tweet">
+      <div class="en">Supporting future builders with Vercel AI
+
+AI is changing how we learn and work. If you're entering today's job market, it can be daunting to face this disruption head-on.
+
+Employers increasingly care less about 'static credentials', and more about your ability to amplify yourself with AI. To direct a symphony of agents. Your ability to put tokens to work.
+
+This creates a catch 22. How are you supposed to get good at using tokens if you have no tokens?
+
+Vercel is announcing our support for two wonderful organizations to help the builders of tomorrow get an AI head start: @dearcchq and @hackclub.
+
+① We're donating $300,000 in ▲ AI Gateway and v0 credits to DearCC by @clarashih. The goal is to help Gen Z jobseekers leverage free AI to accelerate their career goals and land awesome, cutting-edge jobs.
+
+② We're distributing free ▲ AI Gateway Token Pass subscriptions to @hackclub members. Hack Club is the world's largest nonprofit movement of teenagers making cool projects. These teens will help improve our AI tools like fx & eve with their enthusiastic feedback and stress-testing.
+
+I owe where I am today to the decision to ship cool stuff on the web, powered by open source tools, as a self-taught kid in Argentina.
+
+AI will help people reach even greater heights. Vercel is here to power that vision.</div>
+      <div class="zh">用 Vercel AI 支持未来的 Builder
+
+AI 正在改变我们学习和工作的方式。如果你正进入今天的就业市场，直面这场颠覆可能会让人望而生畏。
+
+雇主越来越不看重"静态资历"，而更看重你用 AI 放大自身的能力——指挥一支智能体交响乐团的能力，把 token 用出价值的能力。
+
+这就形成了一个"第22条军规"：如果你没有 token，又怎么能练好用 token 的本事？
+
+Vercel 宣布支持两家出色的组织，帮助未来的 Builder 抢跑 AI：@dearcchq 和 @hackclub。
+
+① 我们向 @clarashih 创办的 DearCC 捐赠价值 30 万美元的 ▲ AI Gateway 和 v0 额度。目标是帮助 Z 世代求职者利用免费 AI 加速职业目标，拿到前沿的好工作。
+
+② 我们向 @hackclub 成员发放免费的 ▲ AI Gateway Token Pass 订阅。Hack Club 是全球最大的青少年创客非营利运动。这些青少年会用热情的反馈和压力测试，帮助改进我们 fx 和 eve 等 AI 工具。
+
+我今天的一切，都源于当年作为一个阿根廷自学少年，决定用开源工具在 Web 上做出酷东西。
+
+AI 将帮助人们到达更高的高度。Vercel 在这里为这一愿景提供动力。</div>
+      <a class="link" href="https://x.com/rauchg/status/2130788550509830350" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+  </article>
+
+  <!-- Ryo Lu -->
+  <article class="card">
+    <div class="builder-head">
+      <div class="builder-name">Ryo Lu <span class="builder-handle">@ryolu_</span></div>
+      <div class="builder-bio">设计过 Cursor @build、@NotionHQ、@Stripe，做过创业公司。我在打造一个人人都能做软件的世界。业余 K-pop 爱好者。</div>
+    </div>
+
+    <div class="tweet">
+      <div class="en">custom views are now in Notion!
+
+i prototyped this back in 2024 with Cursor and Claude 3.5. defining your own views with code was one of the last missing lego blocks in the Notion universe.
+
+long overdue, glad it's here</div>
+      <div class="zh">自定义视图现在上线 Notion 了！
+
+我在 2024 年就用 Cursor 和 Claude 3.5 做过原型。用代码定义自己的视图，是 Notion 宇宙中最后缺失的几块乐高之一。
+
+姗姗来迟，但很高兴它终于来了。</div>
+      <a class="link" href="https://x.com/ryolu_/status/2130575864945602692" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+  </article>
 
   <!-- Garry Tan -->
-  <div class="card">
+  <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Garry Tan</span>
-      <span class="builder-handle">@garrytan</span>
-    </div>
-    <div class="builder-bio">@ycombinator 总裁兼 CEO — @garryslist 创始人 — GStack &amp; GBrain 创造者 — 帮助创始人的设计师/工程师 — 旧金山民主党人</div>
-
-    <div class="tweet">
-      <div class="en">So simple and so good
-
-PS agent swarms are amazing at building hardware now</div>
-      <div class="zh">如此简单，如此出色。
-
-附注：Agent 蜂群现在在构建硬件方面强得惊人。</div>
-      <a class="link" href="https://x.com/garrytan/status/2130361115351928932" target="_blank">x.com/garrytan/status/2130361115351928932</a>
+      <div class="builder-name">Garry Tan <span class="builder-handle">@garrytan</span></div>
+      <div class="builder-bio">@ycombinator 总裁兼 CEO — 创办 @garryslist — GStack 与 GBrain 的创造者 — 帮助创始人的设计师/工程师 — 旧金山民主党人</div>
     </div>
 
     <div class="tweet">
-      <div class="en">My favorite magic word to my agents these days is "skillify"
+      <div class="en">Make the stakes real: Quantified eval bench on outcomes, cost and latency
 
-If I want the agent to do something better, it will remember it in its skill file and just do it like that from now on
+Losing team loses headcount and token budget</div>
+      <div class="zh">让赌注变得真实：围绕结果、成本和延迟建立量化的评测基准。
 
-In-context learning is the most underrated thing any plain user of AI can use 1000x more</div>
-      <div class="zh">如今我对 Agent 最爱说的魔法词是「skillify（技能化）」。
-
-如果我想要 Agent 把某件事做得更好，它就会记住并写进技能文件，从此都那样去做。
-
-上下文学习是任何普通 AI 用户都能 1000 倍地用起来、却最被低估的东西。</div>
-      <a class="link" href="https://x.com/garrytan/status/2130360804856004849" target="_blank">x.com/garrytan/status/2130360804856004849</a>
+输的一方要交出人头和 token 预算。</div>
+      <a class="link" href="https://x.com/garrytan/status/2130828544985149816" target="_blank" rel="noopener">查看原推 →</a>
     </div>
 
     <div class="tweet">
-      <div class="en">Time to lock in
-
-At the dawn of superintelligence it is a true gift to bring these capabilities to government</div>
-      <div class="zh">该全力投入了。
-
-在超级智能的黎明，把这些能力带给政府是一份真正的馈赠。</div>
-      <a class="link" href="https://x.com/garrytan/status/2130340826526220606" target="_blank">x.com/garrytan/status/2130340826526220606</a>
+      <div class="en">Every startup might need to roll on a new skunk works AI team to disrupt its own codebase every 18 months</div>
+      <div class="zh">每家创业公司或许都需要组建一支新的"臭鼬工厂"式 AI 团队，每 18 个月颠覆一次自己的代码库。</div>
+      <a class="link" href="https://x.com/garrytan/status/2130828309609255196" target="_blank" rel="noopener">查看原推 →</a>
     </div>
-  </div>
 
-  <!-- Zara Zhang -->
-  <div class="card">
+    <div class="tweet">
+      <div class="en">It's not fashionable in media circles to cover crimes against Asian-Americans. SF Bay Area legacy media is notorious for this even though we are a large minority of the population.
+
+Our safety and our lives are not a matter of fashion.
+
+We won't stand for it.</div>
+      <div class="zh">在媒体圈里，报道针对亚裔美国人的犯罪并不"时髦"。旧金山湾区的传统媒体在这方面尤其出名，尽管我们占人口的很大一部分。
+
+我们的安全和生命，不是赶不赶时髦的问题。
+
+我们不会坐视不管。</div>
+      <a class="link" href="https://x.com/garrytan/status/2130826530112864439" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+  </article>
+
+  <!-- Matt Turck -->
+  <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Zara Zhang</span>
-      <span class="builder-handle">@zarazhangrui</span>
-    </div>
-    <div class="builder-bio">Builder。哈佛'17。Instagram / YouTube / GitHub：@zarazhangrui</div>
-
-    <div class="tweet">
-      <div class="en">Who else is like this: you saved tons of inspirations scattered across Pinterest, Twitter bookmarks, screenshot folder, camera roll, links saved to random Apple Notes…
-And when it comes time to actually make something, you can't find any of it/can't match them to the right task!</div>
-      <div class="zh">还有谁是这样的：你收藏了大量灵感，散落在 Pinterest、Twitter 书签、截图文件夹、相册、随手存进某个 Apple Notes 的链接里……
-
-而真正要动手做东西时，你却一个都找不到／没法把它们对应到正确的任务上！</div>
-      <a class="link" href="https://x.com/zarazhangrui/status/2130522797474779252" target="_blank">x.com/zarazhangrui/status/2130522797474779252</a>
+      <div class="builder-name">Matt Turck <span class="builder-handle">@mattturck</span></div>
+      <div class="builder-bio">@FirstMarkCap 投资人。主持人：MAD Podcast；组织者：Data Driven NYC；作者：MAD Landscape。</div>
     </div>
 
     <div class="tweet">
-      <div class="en">Looking to talk to friends who
-- are heavy Pinterest users; love collecting visual inspirations on pinterest/twitter bookmarks
-- are not professional designers
-- want to elevate the looks of stuff you create with AI
+      <div class="en">For anyone confused: Nscale (AI infra) is not buying Anyscale (AI infra) unlike Scale (AI Infra) which was acquired, while Scaleway (AI infra) is European like Nscale. Hope this clears things up!</div>
+      <div class="zh">给所有搞混的人：Nscale（AI 基础设施）并没有收购 Anyscale（AI 基础设施），不像 Scale（AI 基础设施）那样被收购了；而 Scaleway（AI 基础设施）和 Nscale 一样是欧洲公司。希望这能帮大家理清楚！</div>
+      <a class="link" href="https://x.com/mattturck/status/2130824300663800100" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+  </article>
 
-pls DM me; thanks! (I can share my tips for combining pinterest with AI creation workflows)</div>
-      <div class="zh">想找这样的朋友聊聊：
-- 是 Pinterest 重度用户；喜欢在 Pinterest／Twitter 书签里收集视觉灵感
-- 不是专业设计师
-- 想提升自己用 AI 创作的东西的观感
-
-请私信我，谢谢！（我可以分享把 Pinterest 与 AI 创作工作流结合起来的技巧）</div>
-      <a class="link" href="https://x.com/zarazhangrui/status/2130449822192992365" target="_blank">x.com/zarazhangrui/status/2130449822192992365</a>
+  <!-- Nikunj Kothari -->
+  <article class="card">
+    <div class="builder-head">
+      <div class="builder-name">Nikunj Kothari <span class="builder-handle">@nikunj</span></div>
+      <div class="builder-bio">@fpvventures 合伙人——投资种子轮/A 轮。此前：@meter、@opendoor、@atlassian 等早期成员。爱 @shimoleej。</div>
     </div>
 
     <div class="tweet">
-      <div class="en">If you create stuff with AI and struggle to make it look not AI slop and struggle to prompt beyond "make it not AI slop", this is for you</div>
-      <div class="zh">如果你用 AI 创作，却苦于让它看起来不像 AI 垃圾，也苦于提示词只能写到「让它别像 AI 垃圾」为止——这条就是给你的。</div>
-      <a class="link" href="https://x.com/zarazhangrui/status/2130206147068223843" target="_blank">x.com/zarazhangrui/status/2130206147068223843</a>
+      <div class="en">My favorite prompt when trying to craft the right text at the end of an essay..
+
+"read it out aloud, make sure every sentence sings. tell me where it doesn't"
+
+In my limited evals, it works soooo much better than anything else to help it get the right message across.
+
+Even though it does feel mighty absurd that I'm asking a computer to do it "aloud" and understand what "sings" means</div>
+      <div class="zh">在打磨文章结尾文字时，我最爱的提示词是……
+
+"大声读出来，确保每一句都在歌唱。告诉我哪里没有。"
+
+在我的有限评测中，它比其他任何方法都更能帮它把想表达的意思传达到位。
+
+尽管让一台计算机"大声朗读"、还要理解什么叫"歌唱"，确实感觉相当荒诞。</div>
+      <a class="link" href="https://x.com/nikunj/status/2130565589131477298" target="_blank" rel="noopener">查看原推 →</a>
     </div>
-  </div>
+  </article>
+
+  <!-- Peter Steinberger -->
+  <article class="card">
+    <div class="builder-head">
+      <div class="builder-name">Peter Steinberger <span class="builder-handle">@steipete</span></div>
+      <div class="builder-bio">多智能体"爪父"。退役归来折腾 AI，帮一只龙虾接管世界。@OpenClaw</div>
+    </div>
+
+    <div class="tweet">
+      <div class="en">every AI must be registered with the Turing Registry</div>
+      <div class="zh">每个 AI 都必须在图灵登记处注册。</div>
+      <a class="link" href="https://x.com/steipete/status/2130804769379995941" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+
+    <div class="tweet">
+      <div class="en">Kudos to the Google AI folks for opening up their sub!!</div>
+      <div class="zh">为 Google AI 团队开放他们的订阅点赞！！</div>
+      <a class="link" href="https://x.com/steipete/status/2130803316179484681" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+
+    <div class="tweet">
+      <div class="en">My agent usually finds and recommends a different vendor and just gets it done. Their loss.</div>
+      <div class="zh">我的智能体通常会找到并推荐另一家供应商，然后直接把事办了。这是他们的损失。</div>
+      <a class="link" href="https://x.com/steipete/status/2130723997281403093" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+  </article>
 
   <!-- Dan Shipper -->
-  <div class="card">
+  <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Dan Shipper</span>
-      <span class="builder-handle">@danshipper</span>
-    </div>
-    <div class="builder-bio">@every CEO | 让你站在 AI 前沿所需的唯一订阅</div>
-
-    <div class="tweet">
-      <div class="en">lfg</div>
-      <div class="zh">冲了！（Let's f***ing go）</div>
-      <a class="link" href="https://x.com/danshipper/status/2130465841376604569" target="_blank">x.com/danshipper/status/2130465841376604569</a>
+      <div class="builder-name">Dan Shipper <span class="builder-handle">@danshipper</span></div>
+      <div class="builder-bio">@every CEO | 让你保持在 AI 前沿的唯一订阅</div>
     </div>
 
     <div class="tweet">
-      <div class="en">many such cases</div>
-      <div class="zh">这类案例多得很。</div>
-      <a class="link" href="https://x.com/danshipper/status/2130285814655660172" target="_blank">x.com/danshipper/status/2130285814655660172</a>
+      <div class="en">new frontier experiment:
+
+Can AI cover its tracks?
+When AIs write they often leak context, the process of getting to an idea, and caveating with irrelevant objections instead of letting the final result stand cleanly for the reader.
+
+We asked: Can an AI reliably detect when this happens?
+
+The answer: Yes. Jev can do it really well and very fast—84% accuracy. Tied with Sonnet 5.5 performance</div>
+      <div class="zh">新的前沿实验：
+
+AI 能抹掉自己的痕迹吗？
+AI 写作时常常会泄露上下文、暴露得出某个想法的过程，还会用无关的反对意见做铺垫，而不是让最终结果干净地呈现在读者面前。
+
+我们问：AI 能可靠地检测出这种情况吗？
+
+答案：能。Jev 做得非常好而且非常快——准确率 84%，与 Sonnet 5.5 的表现持平。</div>
+      <a class="link" href="https://x.com/danshipper/status/2130750427490578507" target="_blank" rel="noopener">查看原推 →</a>
     </div>
-  </div>
+
+    <div class="tweet">
+      <div class="en">new frontier experiment!
+
+Can AI Detect Slop Chop?
+
+Slop chop is the signature flaw of AI-generated writing where every individual sentence sounds crisp and polished, but the sentences don't actually follow from one another.
+
+We asked, can AI detect it? Answer: Yes.
+
+But the method might surprise you.</div>
+      <div class="zh">新的前沿实验！
+
+AI 能检测出"Slop Chop"吗？
+
+"Slop Chop"是 AI 生成文本的标志性缺陷：每一句单独听都清脆漂亮，但句子之间其实并不衔接。
+
+我们问：AI 能检测出来吗？答案：能。
+
+但方法可能会让你意外。</div>
+      <a class="link" href="https://x.com/danshipper/status/2130712074187657332" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+  </article>
+
+  <!-- Aditya Agarwal -->
+  <article class="card">
+    <div class="builder-head">
+      <div class="builder-name">Aditya Agarwal <span class="builder-handle">@adityaag</span></div>
+      <div class="builder-bio">@SPC 普通合伙人，@Bevel_Health 联合创始人 | 曾任：@facebook 早期工程师、@Dropbox CTO、@Flipkart 董事 | 乐观主义者，Builder</div>
+    </div>
+
+    <div class="tweet">
+      <div class="en">More on why we invested</div>
+      <div class="zh">关于我们为何投资的更多说明。</div>
+      <a class="link" href="https://x.com/adityaag/status/2130778831598325805" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+
+    <div class="tweet">
+      <div class="en">Moby is built for job sites. It even wears work boots.
+
+Nobody in robotics turns dollars into shipped machines like Wei and the @NobleMachines team.
+
+Proud supporters @spc</div>
+      <div class="zh">Moby 是为工地而生的，它甚至穿着工装靴。
+
+在机器人领域，没有人比 Wei 和 @NobleMachines 团队更擅长把资金变成真正交付的机器。
+
+@spc 很自豪能成为支持者。</div>
+      <a class="link" href="https://x.com/adityaag/status/2130778387258159545" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+  </article>
 
   <!-- Claude -->
-  <div class="card">
+  <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Claude</span>
-      <span class="builder-handle">@claudeai</span>
-    </div>
-    <div class="builder-bio">Claude 是由 @anthropicai 打造的安全、准确、可靠的 AI 助手。在 https://t.co/ZhTwG8d 与 Claude 对话</div>
-
-    <div class="tweet">
-      <div class="en">Set up your QuickBooks account, connect your banks and cards, and bring in your sales from Shopify, PayPal, Stripe, and Square.
-
-Learn more:</div>
-      <div class="zh">设置你的 QuickBooks 账户，连接你的银行与银行卡，并导入来自 Shopify、PayPal、Stripe 和 Square 的销售数据。
-
-了解更多：</div>
-      <a class="link" href="https://x.com/claudeai/status/2130290330486337765" target="_blank">x.com/claudeai/status/2130290330486337765</a>
+      <div class="builder-name">Claude <span class="builder-handle">@claudeai</span></div>
+      <div class="builder-bio">Claude 是由 @anthropicai 打造的安全、准确、可靠的 AI 助手。在 claude.ai 与 Claude 对话。</div>
     </div>
 
     <div class="tweet">
-      <div class="en">With QuickBooks in Claude, you can now categorize your business's transactions, reconcile your accounts, and manage your bills. You review and approve changes before they're saved.
+      <div class="en">To show an artifact on your company's Explore page, make sure "Show on Explore" is on. On Enterprise plans, Explore is off until an owner turns it on.
 
-Available on all Claude plans in the US.</div>
-      <div class="zh">借助 Claude 中的 QuickBooks，你现在可以为企业交易分类、核对账户并管理账单。所有更改都会先由你审阅批准，然后才会保存。
+On the Ultra plan, claim a username and make your profile public in supported regions.</div>
+      <div class="zh">要在公司 Explore 页面上展示某个 artifact，请确保"Show on Explore"已开启。在 Enterprise 计划中，Explore 默认关闭，需由所有者开启。
 
-美国地区所有 Claude 套餐均可用。</div>
-      <a class="link" href="https://x.com/claudeai/status/2130290328305565878" target="_blank">x.com/claudeai/status/2130290328305565878</a>
-    </div>
-  </div>
-
-  <div class="section-label">Podcasts</div>
-
-  <div class="card">
-    <div class="podcast-title">⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify</div>
-    <div class="podcast-meta">Latent Space · <a href="https://www.youtube.com/watch?v=RgKcyG61-3Y" target="_blank">观看链接</a></div>
-
-    <div class="tweet">
-      <div class="en">Episode title: The State of Agentic Commerce</div>
-      <div class="zh">节目标题：Agent 商业的现状</div>
+在 Ultra 计划中，认领用户名并在支持地区将个人主页设为公开即可。</div>
+      <a class="link" href="https://x.com/claudeai/status/2130738241930481735" target="_blank" rel="noopener">查看原推 →</a>
     </div>
 
     <div class="tweet">
-      <div class="en">Guest: Jan Čurn, CEO of Apify</div>
-      <div class="zh">嘉宾：Jan Čurn，Apify CEO</div>
+      <div class="en">The public page has ideas from Anthropic and other creators, like a card your whole team can sign, or a garden that grows when a teammate gets a shout-out in Slack.
+
+Browse without logging in.
+
+The public page isn't available in the EU or UK.</div>
+      <div class="zh">公开页面汇集了来自 Anthropic 和其他创作者的创意，比如一张全团队都能签名的卡片，或者一座在同事于 Slack 中被点名表扬时就会生长的花园。
+
+无需登录即可浏览。
+
+公开页面在欧盟和英国不可用。</div>
+      <a class="link" href="https://x.com/claudeai/status/2130738238063354047" target="_blank" rel="noopener">查看原推 →</a>
     </div>
 
     <div class="tweet">
-      <div class="en">Topic focus: how AI agents are reshaping online commerce, data access, and the infrastructure that powers automated transactions.</div>
-      <div class="zh">核心议题：AI Agent 如何重塑在线商业、数据访问，以及支撑自动化交易的基础设施。</div>
-    </div>
+      <div class="en">Introducing Explore, a new page in Claude for finding artifacts people share and making your own version.
 
-    <div class="tweet">
-      <div class="en">Listen to the full episode for the detailed discussion.</div>
-      <div class="zh">完整讨论请收听本期节目。</div>
-      <a class="link" href="https://www.youtube.com/watch?v=RgKcyG61-3Y" target="_blank">youtube.com/watch?v=RgKcyG61-3Y</a>
-    </div>
-  </div>
+Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one.
 
-  <footer class="footer">
+In beta on web and desktop.</div>
+      <div class="zh">隆重推出 Explore——Claude 中的全新页面，用于发现大家分享的 artifact，并制作你自己的版本。
+
+Team 和 Enterprise 计划的公司拥有自己的 Explore 页面，任何人都可以浏览公开页面。
+
+目前已在网页端和桌面端进入 Beta。</div>
+      <a class="link" href="https://x.com/claudeai/status/2130738235211129256" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+  </article>
+
+  <!-- Podcast -->
+  <h2 class="section-title">播客</h2>
+
+  <article class="podcast-card">
+    <div class="podcast-show">AI &amp; I by Every</div>
+    <div class="podcast-title">Is AI a Bubble? A VC and a Hedge Fund CEO Weigh In</div>
+    <div class="podcast-title-zh">AI 是泡沫吗？一位 VC 与一位对冲基金 CEO 的看法</div>
+    <a class="podcast-link" href="https://www.youtube.com/watch?v=qnMXWDf4_lQ" target="_blank" rel="noopener">收听本期播客 →</a>
+    <div class="podcast-note">
+      本期节目邀请风险投资人与对冲基金 CEO 同台，围绕当前 AI 热潮究竟是真实价值积累还是资本泡沫展开对谈。要点内容以视频原声为准，建议结合双方立场与论据自行判断。
+    </div>
+  </article>
+
+  <footer>
     由 AI Daily Bot 自动生成 · 每日 10:00（北京时间）
   </footer>
 
