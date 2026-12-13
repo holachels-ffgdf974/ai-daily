@@ -3,789 +3,622 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 日报 · 2026年12月12日</title>
+<title>AI 日报 · 2026年12月13日</title>
 <style>
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    margin: 0;
-    padding: 0;
     background: #fafaf8;
     color: #1a1a1a;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     line-height: 1.7;
+    font-size: 16px;
+    padding: 60px 24px 80px;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 64px 32px 80px;
-  }
+  .container { max-width: 680px; margin: 0 auto; }
+
   /* Masthead */
-  .masthead {
-    text-align: center;
-    padding-bottom: 40px;
-    margin-bottom: 48px;
-    border-bottom: 1px solid #e8e8e4;
-  }
+  .masthead { text-align: center; margin-bottom: 56px; }
   .masthead .date {
     font-size: 13px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #6b6b6b;
-    margin-bottom: 14px;
+    color: #8b5e3c;
+    margin-bottom: 18px;
   }
   .masthead h1 {
     font-family: Georgia, "Songti SC", serif;
     font-size: 46px;
     font-weight: 700;
-    margin: 0 0 18px;
     letter-spacing: 0.02em;
-    color: #1a1a1a;
+    margin-bottom: 20px;
   }
-  .masthead .stats {
+  .masthead h1::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    background: #8b5e3c;
+    margin: 22px auto 0;
+  }
+  .masthead .summary {
     font-size: 14px;
     color: #6b6b6b;
+    margin-top: 22px;
+    line-height: 1.9;
   }
-  .masthead .stats span {
-    color: #8b5e3c;
-    font-weight: 600;
-  }
+
   /* Builder card */
   .card {
     background: #ffffff;
     border: 1px solid #e8e8e4;
     border-radius: 8px;
-    padding: 28px 30px;
-    margin-bottom: 28px;
+    padding: 30px 30px 12px;
+    margin-bottom: 26px;
   }
-  .builder-head {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 4px;
-  }
+  .builder-head { margin-bottom: 22px; }
   .builder-name {
     font-family: Georgia, "Songti SC", serif;
     font-size: 21px;
     font-weight: 700;
-    color: #1a1a1a;
   }
   .builder-handle {
-    font-size: 14px;
     color: #8b5e3c;
+    font-size: 14px;
+    margin-left: 6px;
+    font-weight: 400;
   }
   .builder-bio {
     font-size: 13.5px;
     color: #6b6b6b;
-    margin-bottom: 22px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid #f0efe9;
+    margin-top: 6px;
   }
+
   /* Tweet */
   .tweet {
     border-left: 3px solid #e8e0d0;
     background: #fdfdfb;
     padding: 16px 18px;
-    border-radius: 0 6px 6px 0;
     margin-bottom: 18px;
+    border-radius: 0 6px 6px 0;
   }
-  .tweet:last-child { margin-bottom: 0; }
   .tweet .en {
-    font-size: 14.5px;
+    font-size: 15px;
     color: #1a1a1a;
-    margin: 0 0 10px;
-    white-space: pre-line;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
   .tweet .zh {
-    font-size: 14px;
+    font-size: 14.5px;
     color: #4a4a4a;
-    margin: 0 0 12px;
-    white-space: pre-line;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #ece8e0;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
   .tweet .link {
+    display: inline-block;
+    margin-top: 14px;
     font-size: 12.5px;
-  }
-  .tweet .link a {
     color: #2c6bae;
     text-decoration: none;
-    word-break: break-all;
+    letter-spacing: 0.02em;
   }
-  .tweet .link a:hover { text-decoration: underline; }
+  .tweet .link:hover { text-decoration: underline; }
+
   /* Podcast */
   .section-title {
     font-family: Georgia, "Songti SC", serif;
     font-size: 26px;
     font-weight: 700;
-    margin: 56px 0 26px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #8b5e3c;
-    display: inline-block;
+    margin: 52px 0 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e8e8e4;
   }
-  .podcast .pod-name {
+  .podcast-name {
     font-size: 13px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #8b5e3c;
     margin-bottom: 8px;
   }
-  .podcast .pod-title {
+  .podcast-title {
     font-family: Georgia, "Songti SC", serif;
     font-size: 19px;
     font-weight: 700;
-    margin: 0 0 6px;
+    line-height: 1.5;
+    margin-bottom: 18px;
   }
-  .podcast .pod-title-zh {
+  .podcast-title .zh {
+    display: block;
     font-size: 15px;
+    font-weight: 400;
     color: #4a4a4a;
-    margin: 0 0 18px;
+    margin-top: 8px;
   }
-  .podcast ul {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 18px;
-  }
-  .podcast ul li {
-    padding: 10px 0;
-    border-bottom: 1px solid #f0efe9;
-  }
-  .podcast ul li:last-child { border-bottom: none; }
-  .podcast ul li .en {
-    font-size: 14px;
-    color: #1a1a1a;
-    margin: 0 0 4px;
-  }
-  .podcast ul li .zh {
-    font-size: 13.5px;
-    color: #6b6b6b;
-    margin: 0;
-  }
+  .podcast-link { font-size: 13px; color: #2c6bae; text-decoration: none; word-break: break-all; }
+  .podcast-link:hover { text-decoration: underline; }
+
   /* Footer */
   footer {
+    text-align: center;
     margin-top: 64px;
     padding-top: 28px;
     border-top: 1px solid #e8e8e4;
-    text-align: center;
-    font-size: 13px;
+    font-size: 12.5px;
     color: #6b6b6b;
+    letter-spacing: 0.04em;
   }
+
   @media (max-width: 600px) {
-    .wrap { padding: 40px 18px 56px; }
+    body { padding: 40px 14px 60px; font-size: 15px; }
     .masthead h1 { font-size: 34px; }
-    .card { padding: 22px 18px; }
+    .masthead { margin-bottom: 40px; }
+    .card { padding: 22px 18px 8px; }
     .tweet { padding: 14px 14px; }
-    .section-title { font-size: 22px; }
+    .section-title { font-size: 22px; margin-top: 40px; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="container">
 
   <header class="masthead">
-    <div class="date">2026年12月12日 · 星期六</div>
+    <div class="date">2026年12月13日 · 星期日</div>
     <h1>AI 日报</h1>
-    <div class="stats">本期收录 <span>18</span> 位 Builder · <span>38</span> 条推文 · <span>1</span> 期播客</div>
+    <div class="summary">
+      今日收录 18 位 Builder 的 26 条动态 · 1 期播客<br>
+      关键词：GPT-6.3 Astra · Codex · 智能体 · 开放模型
+    </div>
   </header>
 
   <!-- Swyx -->
   <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Swyx</span>
-      <span class="builder-handle">@swyx</span>
-    </div>
-    <div class="builder-bio">以刻意、强度、正直与疯狂去实现抱负。 · @smol_ai · @cognition · @tempora</div>
-
-    <div class="tweet">
-      <p class="en">@pangram few more takes, mostly slop
-
-- https://t.co/idzmetKLfO
-- https://t.co/gr5TYflTbp
-- https://t.co/Ce8d1Iz8Lk
-
-slop has always existed, the game is finding the signal</p>
-      <p class="zh">@pangram 再补充几点看法，大多是垃圾内容。
-
-- https://t.co/idzmetKLfO
-- https://t.co/gr5TYflTbp
-- https://t.co/Ce8d1Iz8Lk
-
-垃圾内容一直都存在，真正的本事在于找到信号。</p>
-      <div class="link"><a href="https://x.com/swyx/status/2131621015105294557" target="_blank">x.com/swyx/status/2131621015105294557</a></div>
+      <div class="builder-name">Swyx<span class="builder-handle">@swyx</span></div>
+      <div class="builder-bio">以刻意、强度、正直与疯狂去实现抱负。隶属 @smol_ai · @cognition · @tempora</div>
     </div>
 
     <div class="tweet">
-      <p class="en">review drive https://t.co/a3BibEE9iL</p>
-      <p class="zh">测评云端硬盘 https://t.co/a3BibEE9iL</p>
-      <div class="link"><a href="https://x.com/swyx/status/2131536328760393744" target="_blank">x.com/swyx/status/2131536328760393744</a></div>
+      <div class="en">https://t.co/qiIIhiYB06 https://t.co/p1xkuslcm7</div>
+      <div class="zh">（配图/视频动态，无文字说明）</div>
+      <a class="link" href="https://x.com/swyx/status/2131898680370516135" target="_blank" rel="noopener">查看原推 →</a>
     </div>
 
     <div class="tweet">
-      <p class="en">our ai tracker is here https://t.co/HTU80myqR0</p>
-      <p class="zh">我们的 AI 追踪器上线了 https://t.co/HTU80myqR0</p>
-      <div class="link"><a href="https://x.com/swyx/status/2131522834652692482" target="_blank">x.com/swyx/status/2131522834652692482</a></div>
+      <div class="en">@bramus try here https://t.co/RkerFc9lFW https://t.co/A4VCpvwfoX</div>
+      <div class="zh">@bramus 可以在这里试试。</div>
+      <a class="link" href="https://x.com/swyx/status/2131853860335694292" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+
+    <div class="tweet">
+      <div class="en">anyone building any app with search at all should drop in @bramus' https://t.co/qfRQGcTRR9 component immediately. https://t.co/GydmDkcnJM https://t.co/tMRcgN5o4z</div>
+      <div class="zh">任何在做带搜索功能应用的人，都应该立刻把 @bramus 的这个组件接进去。</div>
+      <a class="link" href="https://x.com/swyx/status/2131660072971342019" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+  </article>
+
+  <!-- Josh Woodward -->
+  <article class="card">
+    <div class="builder-head">
+      <div class="builder-name">Josh Woodward<span class="builder-handle">@joshwoodward</span></div>
+      <div class="builder-bio">@Google @GoogleLabs @GeminiApp @GoogleAIStudio 副总裁</div>
+    </div>
+
+    <div class="tweet">
+      <div class="en">Fun fact: some eager clickers/tappers out there have spawned 500M bananas on the home screen as of yesterday! But not sure I've seen anyone post a video (yet) of how to clean them all up! Have you found it? https://t.co/4eGcC4UeHq</div>
+      <div class="zh">冷知识：截至昨天，一些手快的用户已经在主屏幕上生成了 5 亿根香蕉！但我还没看到有人发视频演示怎么把它们全部清理掉！你找到方法了吗？</div>
+      <a class="link" href="https://x.com/joshwoodward/status/2131796260906803644" target="_blank" rel="noopener">查看原推 →</a>
     </div>
   </article>
 
   <!-- Thibault Sottiaux -->
   <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Thibault Sottiaux</span>
-      <span class="builder-handle">@thsottiaux</span>
-    </div>
-    <div class="builder-bio">Codex &amp; ChatGPT @OpenAI</div>
-
-    <div class="tweet">
-      <p class="en">GPT-6.3 Astra answers well to time-based constraints.
-
-Try telling it "Quick, I need this in 2 mins" or "You can take 20 mins on this, no problem it's not urgent and I prefer it to be very polished".</p>
-      <p class="zh">GPT-6.3 Astra 对时间类约束的响应很好。
-
-试着告诉它「快点，我 2 分钟内要」，或者说「你可以花 20 分钟做这个，没关系，不急，我更喜欢它非常精致」。</p>
-      <div class="link"><a href="https://x.com/thsottiaux/status/2131634402371518654" target="_blank">x.com/thsottiaux/status/2131634402371518654</a></div>
+      <div class="builder-name">Thibault Sottiaux<span class="builder-handle">@thsottiaux</span></div>
+      <div class="builder-bio">@OpenAI 的 Codex 与 ChatGPT</div>
     </div>
 
     <div class="tweet">
-      <p class="en">Happy GPT-6.3 Astra day. Reset landed. https://t.co/OX5wriCWkq https://t.co/ShlqcmZSAj</p>
-      <p class="zh">GPT-6.3 Astra 上线日快乐。额度重置已生效。https://t.co/OX5wriCWkq https://t.co/ShlqcmZSAj</p>
-      <div class="link"><a href="https://x.com/thsottiaux/status/2131602423676641488" target="_blank">x.com/thsottiaux/status/2131602423676641488</a></div>
+      <div class="en">If you have FOMO and feel that you are on the wrong subscription, then DM me and will gift you a free month of Pro 100 to try out GPT-6.3 Astra.
+
+I have 500 codes to hand out.</div>
+      <div class="zh">如果你有错失恐惧，觉得自己订错了套餐，私信我，我会送你一个月免费的 Pro 100，用来体验 GPT-6.3 Astra。
+
+我手上有 500 个兑换码要发。</div>
+      <a class="link" href="https://x.com/thsottiaux/status/2131982894872789205" target="_blank" rel="noopener">查看原推 →</a>
     </div>
 
     <div class="tweet">
-      <p class="en">Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder
+      <div class="en">Asked Astra to pick 10 things from the thread and make an edit.
 
-Another fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11.
+"Look through https://t.co/V4ec9oRSxo and find 10 impressive and diverse examples and make a video with music to post back on x. Visual, but don't make the underlying examples about games or animation, people have seen a lot of it and understand it's super good at it already."</div>
+      <div class="zh">我让 Astra 从这个帖子里挑 10 个例子，剪成一条视频。
 
-Two reasons to celebrate. Reset lands by 8pm PST. Enjoy. https://t.co/tEHTZRENg4</p>
-      <p class="zh">有趣的事实：GPT-6.3 Astra 的 3 倍用量意味着重置来得也猛烈 3 倍。
+指令是：「浏览这个链接，找出 10 个令人印象深刻且风格多样的案例，配上音乐做成视频发回 X。要视觉化，但底层案例不要涉及游戏或动画——这类东西大家见得太多，也都知道它已经非常擅长了。」</div>
+      <a class="link" href="https://x.com/thsottiaux/status/2131944016975696273" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
 
-另一个有趣的事实：今天是 OpenAI 的 11 岁生日。12 月 11 日，推文在 11:11 发出。
-
-两个庆祝的理由。重置将于太平洋时间晚 8 点前生效。好好享受。https://t.co/tEHTZRENg4</p>
-      <div class="link"><a href="https://x.com/thsottiaux/status/2131494304573215049" target="_blank">x.com/thsottiaux/status/2131494304573215049</a></div>
+    <div class="tweet">
+      <div class="en">Speeds are back within target. Go wild. https://t.co/eP713RGAkg</div>
+      <div class="zh">速度已恢复到目标区间。放开用吧。</div>
+      <a class="link" href="https://x.com/thsottiaux/status/2131869234397696476" target="_blank" rel="noopener">查看原推 →</a>
     </div>
   </article>
 
   <!-- Peter Yang -->
   <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Peter Yang</span>
-      <span class="builder-handle">@petergyang</span>
-    </div>
-    <div class="builder-bio">为忙碌人群提供实用的 AI 教程与访谈 · 在 https://t.co/6VAA6p81x6 获取我最好的 AI 技能与指南</div>
-
-    <div class="tweet">
-      <p class="en">Since everyone is saying how Astra 6.3 is AGI, I asked it to recreate 4 scenes from the GTA 6 trailer using threeJS and Blender.
-
-I pointed it to the video trailer itself, set it to extra high, and gave it 5 revision attempts.
-
-Here's a side by side collage. It's decent but I was expecting better.
-
-Any tips? Am I doing something wrong?</p>
-      <p class="zh">既然大家都在说 Astra 6.3 就是 AGI，我让它用 ThreeJS 和 Blender 复刻 GTA 6 预告片里的 4 个场景。
-
-我把预告片视频直接丢给它，调到超高精度，给了它 5 次修改机会。
-
-这是并排对比拼图。效果还行，但我期待更高。
-
-有什么建议吗？我是不是哪里做错了？</p>
-      <div class="link"><a href="https://x.com/petergyang/status/2131582821026369825" target="_blank">x.com/petergyang/status/2131582821026369825</a></div>
+      <div class="builder-name">Peter Yang<span class="builder-handle">@petergyang</span></div>
+      <div class="builder-bio">写给忙碌者的实用 AI 教程与访谈 | 最佳 AI 技巧与指南见主页链接</div>
     </div>
 
     <div class="tweet">
-      <p class="en">I finally made $2M with my virtual gf Lucia and am ready to finish GTA6 tonight. No spoilers please.
-
-Also, I don't care how good AI is it's not going to be as good as 5,000+ people spending 10+ years working on every corner of this masterpiece.</p>
-      <p class="zh">我终于和虚拟女友 Lucia 一起赚到了 200 万美元，今晚准备通关 GTA6。请勿剧透。
-
-另外，不管 AI 多强，它都比不上 5000 多人花 10 多年打磨这部杰作的每一个角落。</p>
-      <div class="link"><a href="https://x.com/petergyang/status/2131576138317336586" target="_blank">x.com/petergyang/status/2131576138317336586</a></div>
+      <div class="en">Justice for Jacky https://t.co/aM3fboMNF2</div>
+      <div class="zh">为 Jacky 讨个公道。</div>
+      <a class="link" href="https://x.com/petergyang/status/2131902599259681186" target="_blank" rel="noopener">查看原推 →</a>
     </div>
 
     <div class="tweet">
-      <p class="en">The weird thing is 99% of these generations don't turn into any real playable games or things that last.
+      <div class="en">My review of GTA 6 after beating the game in 70 hours:
 
-If "OMGZZZ I made GTA 7" was real then why don't people actually continue to invest in making the game good? Publish it in the App Store or Steam and make it fun?
+1. Jason and Lucia's banter is the heart of the game. I played them together whenever I could. I love how the characters are motivated to start a new life beyond crime and how that forces you to choose where to spend your money (e.g., on family savings or new cars and guns).
 
-Or is that too much effort beyond a 20s twitter tech demo?</p>
-      <p class="zh">奇怪的是，这些生成物 99% 都不会变成真正可玩的游戏，或者能留存下来的东西。
+2. Planning a bank heist is always thrilling. I loved how some prep helped you rob the bank vaults easier (e.g., stashing a car in a nearby garage for a quick change) but I also love how crazy things can get when a robbery goes wrong. For example, I escaped a 4-star wanted level as Lucia by fleeing into the swamp and then almost got eaten by an alligator. Had to wait with almost 0 health for Jason to come save me.
 
-如果「天呐我做出了 GTA 7」是真的，那为什么大家不继续投入把游戏做好？上架 App Store 或 Steam，把它做得有趣？
+3. The best moments are the final missions of each chapter. A tip is to ask AI for a spoiler-free list of chapters so you can save right before them and replay them. My favorites are the end of chapter 1 for how surprising it is and the end of chapter 3 for the skill it takes to pull off the heist perfectly. These missions are more thrilling than 99% of blockbuster movies.
 
-还是说，这已经超出了 20 秒推特技术演示所能承受的努力？</p>
-      <div class="link"><a href="https://x.com/petergyang/status/2131563954426290339" target="_blank">x.com/petergyang/status/2131563954426290339</a></div>
+4. The story isn't perfect. The main villains could've had more presence throughout instead of barely getting any screen time. Chapter 5 also semi-jumps the shark with new characters I couldn't care less about and outlandish missions. But the ending was poignant and even surprising, maybe because I got the best ending  Lucia's voice actress, Manni, deserves all the flowers.
+
+5. The music from Justice is incredible. The original songs are straight bangers and play at the right moments. I love Go Easy by Dua Lipa, it's my go-to workout song now :)
+
+6. I have no self-control with games, so I only jump in for masterpieces like Baldur's Gate 3, Cyberpunk 2077, and now GTA 6. This and Cyberpunk's Phantom Liberty are the best story-driven open world games I've played. I have no regrets spending 70 hours and plan to finish the rest of the side missions.
+
+7. It's clear that every corner of this game was handcrafted because someone cared about every NPC line, random event, and little detail. I don't think any AI is capable of generating anything close to this without human guidance. I'm looking forward to more masterpieces from game devs who care about craft AND can wield the best AI tools to make their dreams a reality VS one-shot slop.
+
+tl;dr It's the best open world love story ever made, go play it.</div>
+      <div class="zh">用 70 小时通关《GTA 6》后的评测：
+
+1. Jason 和 Lucia 的斗嘴是这款游戏的灵魂。只要可以，我都会让两人一起行动。我很喜欢这两个角色想要脱离犯罪、开启新生活的动机，以及这如何迫使你决定钱花在哪里（比如存家庭储蓄，还是买新车和枪）。
+
+2. 策划银行抢劫永远刺激。我喜欢前期准备能让抢金库更轻松（比如在附近车库藏一辆车方便换车撤离），也喜欢抢劫出岔子时的疯狂场面。举个例子，我操控 Lucia 逃进沼泽躲开四星通缉，结果差点被鳄鱼吃掉，只能剩一丝血等 Jason 来救我。
+
+3. 最精彩的时刻是每一章的最终任务。小技巧：让 AI 给你一份无剧透的章节清单，这样就能在任务前存档反复重玩。我最喜欢第一章结尾（太出人意料了）和第三章结尾（完美完成抢劫所需的技术含量极高）。这些任务的紧张程度超过 99% 的院线大片。
+
+4. 剧情并不完美。主要反派本应在全程有更多存在感，而不是几乎没什么镜头。第五章也有点「跳鲨鱼」，冒出一些我毫不在意的新角色和离谱任务。但结局很动人，甚至出人意料，也许是因为我打出了最佳结局——Lucia 的配音演员 Manni 值得所有赞美。
+
+5. Justice 的配乐非常惊艳。原创歌曲首首都是神曲，且出现在正确的时刻。我很喜欢 Dua Lipa 的《Go Easy》，现在是我健身的必听曲目 :)
+
+6. 我对游戏毫无自制力，所以只玩神作，比如《博德之门 3》《赛博朋克 2077》，现在加上《GTA 6》。这款和《赛博朋克》的《往日之影》是我玩过最好的剧情驱动开放世界游戏。花 70 小时毫不后悔，还打算把剩下的支线做完。
+
+7. 很明显，这款游戏的每个角落都是手工打磨的，因为有人在用心对待每一句 NPC 台词、每一个随机事件和每一处细节。我不认为任何 AI 在没有人类引导的情况下能生成接近这种水准的东西。我期待更多既在乎手艺、又能驾驭顶级 AI 工具把梦想变成现实的开发者做出神作，而不是一键生成的垃圾。
+
+简而言之：这是史上最好的开放世界爱情故事，去玩吧。</div>
+      <a class="link" href="https://x.com/petergyang/status/2131891791440019772" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+
+    <div class="tweet">
+      <div class="en">I asked GPT-6.3 Astra and Gemini 4 Neon to generate a satirical essay of an AI influencer hyping up a new model launch.
+
+Can you guess which one is Neon and which one is Astra?
+
+Watch my video to find out: https://t.co/GP7mmodBwX https://t.co/UKvR2NtBEJ https://t.co/hCOQOX0k2X</div>
+      <div class="zh">我让 GPT-6.3 Astra 和 Gemini 4 Neon 各写一篇讽刺文，主题是一个 AI 网红为新模型发布疯狂造势。
+
+你能猜出哪篇是 Neon、哪篇是 Astra 吗？
+
+看我的视频揭晓答案。</div>
+      <a class="link" href="https://x.com/petergyang/status/2131856665037418497" target="_blank" rel="noopener">查看原推 →</a>
     </div>
   </article>
 
   <!-- Nan Yu -->
   <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Nan Yu</span>
-      <span class="builder-handle">@thenanyu</span>
-    </div>
-    <div class="builder-bio">codex @openai · 此前 @linear</div>
-
-    <div class="tweet">
-      <p class="en">At this point, the model is good enough where the most effective way to distribute single-player software is to send someone a pretty complete specification and just have their codex build it on their machine for them.
-
-If they don't like exactly how it works out of the box, just prompt a couple of times and customize to their needs.
-
-This is the real malleable software, not a bucket of parts that you stick together and it never fits quite right.</p>
-      <p class="zh">到这一步，模型已经足够好，分发单机软件最有效的方式，就是发一份相当完整的规格说明给对方，让他们的 codex 在自己机器上现场构建。
-
-如果开箱效果不完全合意，只需提示几次，按需定制即可。
-
-这才是真正可塑的软件，而不是一堆零件拼在一起、怎么装都不太合适。</p>
-      <div class="link"><a href="https://x.com/thenanyu/status/2131499527731589212" target="_blank">x.com/thenanyu/status/2131499527731589212</a></div>
+      <div class="builder-name">Nan Yu<span class="builder-handle">@thenanyu</span></div>
+      <div class="builder-bio">@OpenAI 的 Codex，此前在 @linear</div>
     </div>
 
     <div class="tweet">
-      <p class="en">old gf and new gf are friends https://t.co/1Skr2Yf0FU</p>
-      <p class="zh">前女友和新女友成了朋友 https://t.co/1Skr2Yf0FU</p>
-      <div class="link"><a href="https://x.com/thenanyu/status/2131495587371712803" target="_blank">x.com/thenanyu/status/2131495587371712803</a></div>
+      <div class="en">Gotchu
+
+https://t.co/wHuMLommYf https://t.co/e3kmpDaisj https://t.co/H1tz5dU4me</div>
+      <div class="zh">交给我吧。</div>
+      <a class="link" href="https://x.com/thenanyu/status/2131950127984291859" target="_blank" rel="noopener">查看原推 →</a>
     </div>
   </article>
 
   <!-- Madhu Guru -->
   <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Madhu Guru</span>
-      <span class="builder-handle">@realmadhuguru</span>
+      <div class="builder-name">Madhu Guru<span class="builder-handle">@realmadhuguru</span></div>
+      <div class="builder-bio">Meta AI 高级总监；此前在 Google 主导 Gemini、Veo、Nano Banana</div>
     </div>
-    <div class="builder-bio">Meta AI 高级总监 · 此前在 Google 领导 Gemini、Veo、Nano Banana</div>
 
     <div class="tweet">
-      <p class="en">How to write docs in 2026:
+      <div class="en">I got sick of my toddler's illogical arguments so I formalized all her statements from the last 1 week into Lean and presented her with mathematically verifiable proofs.
 
-Based:
-Dump your thoughts into AI.
-Kick off multiple parallel agents.
-Give increasingly nitpicky feedback.
-3 days and 50 versions later, give up and write the doc yourself.
-Tell everyone a fleet of agents did the heavy lifting.
+holy shit she still doesn’t get it.
 
-Cringe:
-Open an empty doc.
-Stare at it.
-Write every word yourself.
-Feel stuck.
-Fight through it.
-Finish in a day.
-Get called a boomer.</p>
-      <p class="zh">2026 年怎么写文档：
+someone talk some sense into her.</div>
+      <div class="zh">我实在受不了我家幼儿那些毫无逻辑的论断，于是把她过去一周说过的所有话都用 Lean 形式化了，并给她呈上数学上可验证的证明。
 
-牛逼版：
-把想法倒进 AI。
-启动多个并行智能体。
-给出越来越吹毛求疵的反馈。
-3 天、50 个版本之后，放弃，自己写。
-然后告诉大家是一群智能体扛下了重活。
+我的天，她还是不买账。
 
-尴尬版：
-打开空白文档。
-盯着它。
-每个字都自己写。
-感到卡住。
-硬扛过去。
-一天写完。
-被人叫老古董。</p>
-      <div class="link"><a href="https://x.com/realmadhuguru/status/2131527015643902347" target="_blank">x.com/realmadhuguru/status/2131527015643902347</a></div>
+谁能去跟她讲点道理。</div>
+      <a class="link" href="https://x.com/realmadhuguru/status/2131799173200855454" target="_blank" rel="noopener">查看原推 →</a>
     </div>
   </article>
 
   <!-- Thariq -->
   <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Thariq</span>
-      <span class="builder-handle">@trq212</span>
-    </div>
-    <div class="builder-bio">为您效劳 @openai · 此前 Claude Code @anthropicai</div>
-
-    <div class="tweet">
-      <p class="en">you have to start somewhere https://t.co/YCq4EknZi1</p>
-      <p class="zh">总得从某处开始 https://t.co/YCq4EknZi1</p>
-      <div class="link"><a href="https://x.com/trq212/status/2131588023511032238" target="_blank">x.com/trq212/status/2131588023511032238</a></div>
+      <div class="builder-name">Thariq<span class="builder-handle">@trq212</span></div>
+      <div class="builder-bio">在 @OpenAI 为你服务，此前在 @Anthropic 做 Claude Code</div>
     </div>
 
     <div class="tweet">
-      <p class="en">I think millennials and zoomers see nonprofits and NGOs as forms of grifting which is why measuring utility of them is so important, but that is imo more of a measure of decline of these instiutions.
-
-Good non-profits are possible and important!</p>
-      <p class="zh">我认为千禧一代和 Z 世代把非营利组织和 NGO 视为某种骗钱的形式，这正是衡量其效用的重要性所在；但在我看来，这更多是这些机构衰退的一种反映。
-
-好的非营利组织是可能的，也很重要！</p>
-      <div class="link"><a href="https://x.com/trq212/status/2131522629748375631" target="_blank">x.com/trq212/status/2131522629748375631</a></div>
-    </div>
-
-    <div class="tweet">
-      <p class="en">This definitely exists in SF but it's centered towards very specific communities and I would love to see more diversity of people serving more diverse causes and communities.
-
-If you have friends you think would be excellent at this, you should encourage them and back them.</p>
-      <p class="zh">这在旧金山确实存在，但都集中在非常特定的社群上。我很想看到更多元的人去服务更多元的事业与社群。
-
-如果你有朋友很适合做这件事，你应该鼓励他们、支持他们。</p>
-      <div class="link"><a href="https://x.com/trq212/status/2131522628024488300" target="_blank">x.com/trq212/status/2131522628024488300</a></div>
-    </div>
-  </article>
-
-  <!-- Google Labs -->
-  <article class="card">
-    <div class="builder-head">
-      <span class="builder-name">Google Labs</span>
-      <span class="builder-handle">@GoogleLabs</span>
-    </div>
-    <div class="builder-bio">Google 最新 AI 工具与实验的聚集地。</div>
-
-    <div class="tweet">
-      <p class="en">Did you know that anyone can experience Project Genie live? No subscription or invite required!
-
-Just sign in, drop into a live session, and help steer events in real time alongside others. Ready to host your own? Google AI Ultra subscribers can pick from the livestream apps and go live today.
-
-Try it today: https://t.co/c8aHYNFaFI</p>
-      <p class="zh">你知道吗？任何人都能现场体验 Project Genie，无需订阅或邀请！
-
-只需登录，进入一个直播场次，就能和其他人一起实时引导事件走向。想自己开播？Google AI Ultra 订阅者可以从多个直播应用中选择，今天就开播。
-
-今天就试试：https://t.co/c8aHYNFaFI</p>
-      <div class="link"><a href="https://x.com/GoogleLabs/status/2131529602875174973" target="_blank">x.com/GoogleLabs/status/2131529602875174973</a></div>
-    </div>
-  </article>
-
-  <!-- Amjad Masad -->
-  <article class="card">
-    <div class="builder-head">
-      <span class="builder-name">Amjad Masad</span>
-      <span class="builder-handle">@amasad</span>
-    </div>
-    <div class="builder-bio">@replit CEO · 文明主义者</div>
-
-    <div class="tweet">
-      <p class="en">We're always working to find our customers the best token at the cheapest price. https://t.co/0rYYBHLyeq</p>
-      <p class="zh">我们一直在努力为客户找到最便宜的、最好的 token。https://t.co/0rYYBHLyeq</p>
-      <div class="link"><a href="https://x.com/amasad/status/2131551171441827898" target="_blank">x.com/amasad/status/2131551171441827898</a></div>
-    </div>
-
-    <div class="tweet">
-      <p class="en">I have an ML project that hit a plateau, and the models from the last 3 generations made no progress, but 6.3 Astra finally broke through! https://t.co/g9HCBcEMLM</p>
-      <p class="zh">我有一个 ML 项目陷入瓶颈，过去 3 代模型都没能带来进展，但 6.3 Astra 终于突破了！https://t.co/g9HCBcEMLM</p>
-      <div class="link"><a href="https://x.com/amasad/status/2131534965041205721" target="_blank">x.com/amasad/status/2131534965041205721</a></div>
+      <div class="en">I would love more high quality “short form” games- like I’d play for 30 min to 1 hour and pay $5 https://t.co/hNnSmcjR1s</div>
+      <div class="zh">我很想要更多高质量的「短格式」游戏——玩 30 分钟到 1 小时，付 5 美元那种。</div>
+      <a class="link" href="https://x.com/trq212/status/2131839966821163019" target="_blank" rel="noopener">查看原推 →</a>
     </div>
   </article>
 
   <!-- Guillermo Rauch -->
   <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Guillermo Rauch</span>
-      <span class="builder-handle">@rauchg</span>
-    </div>
-    <div class="builder-bio">@vercel CEO</div>
-
-    <div class="tweet">
-      <p class="en">Made a Vercel store demo based on Neural Deformable Optimizer (NeDO) by @nvidia &amp; Dalian University.
-
-https://t.co/FhpF4YRGre
-
-Absolutely incredible open research contribution by @AnkaHeChen. Not only did she "solve" (get it?!) cloth physics, it runs beautifully in the browser. https://t.co/cAQONFDYM6</p>
-      <p class="zh">基于 @nvidia 与大连理工大学的神经可变形优化器（NeDO），做了一个 Vercel 商店演示。
-
-https://t.co/FhpF4YRGre
-
-@AnkaHeChen 的开放研究贡献绝对惊艳。她不仅「解决」了（懂这个梗吗？）布料物理问题，还能在浏览器里流畅运行。https://t.co/cAQONFDYM6</p>
-      <div class="link"><a href="https://x.com/rauchg/status/2131560563985756662" target="_blank">x.com/rauchg/status/2131560563985756662</a></div>
+      <div class="builder-name">Guillermo Rauch<span class="builder-handle">@rauchg</span></div>
+      <div class="builder-bio">@vercel CEO</div>
     </div>
 
     <div class="tweet">
-      <p class="en">The shipping acceleration at Vercel is genuinely astonishing. And the more we use Vercel to build Vercel, the faster we get. Remember when people questioned whether AI for coding was was worth it? Pepperidge farm remembers…</p>
-      <p class="zh">Vercel 的交付速度真的令人震惊。而且我们越是用 Vercel 来构建 Vercel，速度就越快。还记得当初人们质疑 AI 编程到底值不值吗？Pepperidge Farm 还记得……（注：经典梗，意为「往事历历在目」）</p>
-      <div class="link"><a href="https://x.com/rauchg/status/2131440812827525386" target="_blank">x.com/rauchg/status/2131440812827525386</a></div>
-    </div>
-  </article>
-
-  <!-- Alex Albert -->
-  <article class="card">
-    <div class="builder-head">
-      <span class="builder-name">Alex Albert</span>
-      <span class="builder-handle">@alexalbert__</span>
-    </div>
-    <div class="builder-bio">Research @AnthropicAI</div>
-
-    <div class="tweet">
-      <p class="en">listen to the first episodes wherever you get your pods
-https://t.co/KnPOTjCFY0</p>
-      <p class="zh">在任意播客平台收听头几期节目
-https://t.co/KnPOTjCFY0</p>
-      <div class="link"><a href="https://x.com/alexalbert__/status/2131429732638142839" target="_blank">x.com/alexalbert__/status/2131429732638142839</a></div>
-    </div>
-
-    <div class="tweet">
-      <p class="en">They let me host a podcast
-
-If you could ask anyone at Anthropic one question, what would it be? Hard ones welcome
-
-Reply here or send a voice note to podcast at anthropic dot com and you might end up on the show https://t.co/pRjxzU1yJ6</p>
-      <p class="zh">他们让我主持一档播客。
-
-如果你能向 Anthropic 的任何人提一个问题，你会问什么？欢迎刁钻问题。
-
-在这里回复，或发语音到 podcast at anthropic dot com，你可能就会出现在节目里 https://t.co/pRjxzU1yJ6</p>
-      <div class="link"><a href="https://x.com/alexalbert__/status/2131429731061146017" target="_blank">x.com/alexalbert__/status/2131429731061146017</a></div>
+      <div class="en">Generational cloud https://t.co/BmxcK2uuQV</div>
+      <div class="zh">划时代的云。</div>
+      <a class="link" href="https://x.com/rauchg/status/2131950687844233453" target="_blank" rel="noopener">查看原推 →</a>
     </div>
   </article>
 
   <!-- Aaron Levie -->
   <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Aaron Levie</span>
-      <span class="builder-handle">@levie</span>
-    </div>
-    <div class="builder-bio">@box CEO · 你的业务存在于内容之中，用 AI 释放它</div>
-
-    <div class="tweet">
-      <p class="en">As each quarter goes by, you find yourself removing more and more things that you built up to make agents even barely effective, and simultaneously expanding the surrounding systems that agents can safely work with to do far more than before.
-
-To do even the most basic tasks before, you had to bubble wrap the AI models a ton, and give highly precise workflows and rules for them to follow. Now all of that is in the way of having agents do their best work as models are substantially better at staying on track, thinking of better ways to handle a task than you could have described.
-
-The work now of agent product management is spent heavily on figuring out how to safely support a growing set of skills that the agent can handle, enabling sandboxes, broader tool use, and then hill climbing on tasks with evals. It's no longer about constraining the AI to a specific task so it can be successful, but instead safely enabling the AI to do much bigger work.
-
-We're not there yet, but the final end state may be just letting the model handle almost everything, and the work largely is about defining the domain, UX, and working on security, compute, data access, tools, and so on.</p>
-      <p class="zh">每过一个季度，你会发现自己在拆掉越来越多当初为了让智能体勉强可用而搭起来的东西，同时又在扩展智能体能够安全协作的周边系统，让它们能做的事比过去多得多。
-
-以前哪怕做最基础的任务，你也得把 AI 模型层层包裹，给出极其精确的工作流和规则让它们遵循。现在这些都成了让智能体发挥最佳表现的障碍，因为模型在保持正轨、想出比你描述更好的任务处理方式上，已经强太多了。
-
-如今智能体产品管理的工作，大量花在搞清楚如何安全地支撑智能体日益增长的能力集、提供沙箱、扩展工具使用，然后用评测在任务上持续爬坡。它不再是约束 AI 去做某个特定任务以求成功，而是安全地让 AI 去做大得多的事情。
-
-我们还没到那一步，但最终状态可能是让模型几乎包办一切，而工作主要变成定义领域、UX，以及处理安全、算力、数据访问、工具等等。</p>
-      <div class="link"><a href="https://x.com/levie/status/2131605029044044078" target="_blank">x.com/levie/status/2131605029044044078</a></div>
+      <div class="builder-name">Aaron Levie<span class="builder-handle">@levie</span></div>
+      <div class="builder-bio">@box CEO —— 你的业务存在于内容之中，用 AI 释放它的价值</div>
     </div>
 
     <div class="tweet">
-      <p class="en">GPT-6.3 Astra is another insane jump in model progress across a variety of domains.
+      <div class="en">The models are definitely getting insane. Anything that is pure code or code adjacent will see a massive boost of acceleration due to AI.
 
-The biggest implication from Astra (and the latest class of models) is that anything adjacent to coding is going to be in for a major step up in acceleration.
+Because we’ve spent the past few decades building digital tools for major areas of knowledge work, and because models can write code and use computers effectively now, agents are getting increasingly good at leveraging these same tools. And for any field where a tool doesn’t exist, we can generally expect them to come.
 
-We tend to think of progress in code as just being related to software engineering tasks. But in reality, coding bleeds directly into a number of other domains like design, cyber, manufacturing, life sciences, architecture, and tons of other fields.
+As a result, the leverage you’re seeing in software engineering will flow into gaming, film production, manufacturing, robotics, life sciences, finance, and many other fields that are heavily driven by how much information you can process or create to produce value. Crazy times.</div>
+      <div class="zh">模型确实越来越离谱了。任何纯代码或与代码相邻的领域，都会因 AI 迎来巨大的加速。
 
-As agents can use computers, leverage any tool, or write code to solve any problem, they can bring automation to a wider variety of tasks.</p>
-      <p class="zh">GPT-6.3 Astra 在多个领域又是一次疯狂的模型进步。
+因为过去几十年我们为知识工作的主要领域构建了数字化工具，而如今模型既能写代码又能有效使用电脑，智能体越来越擅长调用这些同样的工具。而对于还没有工具的领域，我们基本可以预期工具会到来。
 
-Astra（以及最新一代模型）最大的含义在于：任何与编程相邻的领域，都将迎来一次大幅加速。
+因此，你在软件工程中看到的杠杆效应，将流向游戏、影视制作、制造业、机器人、生命科学、金融，以及许多其他高度依赖「处理或创造多少信息来产生价值」的领域。疯狂的时代。</div>
+      <a class="link" href="https://x.com/levie/status/2131805294619676965" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+  </article>
 
-我们习惯把代码的进步只和软件工程任务联系起来。但实际上，编程会直接渗透进设计、网络安全、制造业、生命科学、建筑以及大量其他领域。
+  <!-- Ryo Lu -->
+  <article class="card">
+    <div class="builder-head">
+      <div class="builder-name">Ryo Lu<span class="builder-handle">@ryolu_</span></div>
+      <div class="builder-bio">设计了 @build 的 Cursor，也做过 @NotionHQ、@Stripe，创过业。我在打造一个人人都能做软件的世界。准 K-pop 爱好者</div>
+    </div>
 
-当智能体能使用计算机、调用任何工具、或写代码解决任何问题时，它们就能把自动化带到更广泛的任务中。</p>
-      <div class="link"><a href="https://x.com/levie/status/2131487204321202420" target="_blank">x.com/levie/status/2131487204321202420</a></div>
+    <div class="tweet">
+      <div class="en">was just at 日月潭 (sun moon lake) in taiwan
+
+made this on my way back with gpt-6.3 astra
+
+runs in real time in your browser with webgpu. turn on sound, make it rain, stay for sunset
+
+https://t.co/8utjl19Zi0 https://t.co/9b7VVi4Og1</div>
+      <div class="zh">刚去了台湾的日月潭。
+
+回程路上用 gpt-6.3 astra 做了这个。
+
+它在浏览器里通过 WebGPU 实时运行。打开声音，下一场雨，留下来看日落。</div>
+      <a class="link" href="https://x.com/ryolu_/status/2131953317786083708" target="_blank" rel="noopener">查看原推 →</a>
     </div>
   </article>
 
   <!-- Garry Tan -->
   <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Garry Tan</span>
-      <span class="builder-handle">@garrytan</span>
-    </div>
-    <div class="builder-bio">@ycombinator 总裁兼 CEO · @garryslist 创始人 · GStack 与 GBrain 创造者 · 帮助创始人的设计师/工程师 · 旧金山民主党人</div>
-
-    <div class="tweet">
-      <p class="en">Capy Captains changed the way I even understand how my software factory can work
-
-It is almost certainly SOTA for what it can do for your agentic coding https://t.co/a9NpWXuh6R</p>
-      <p class="zh">Capy Captains 甚至改变了我对软件工厂如何运作的理解。
-
-在助力智能体编程这件事上，它几乎肯定是目前的最强水平（SOTA）https://t.co/a9NpWXuh6R</p>
-      <div class="link"><a href="https://x.com/garrytan/status/2131598959835853265" target="_blank">x.com/garrytan/status/2131598959835853265</a></div>
+      <div class="builder-name">Garry Tan<span class="builder-handle">@garrytan</span></div>
+      <div class="builder-bio">@ycombinator 总裁兼 CEO · @garryslist 创始人 · GStack 与 GBrain 创造者 · 帮助创始人的设计师/工程师 · 旧金山民主党人</div>
     </div>
 
     <div class="tweet">
-      <p class="en">Protect general purpose technologies against monopoly capture, and every American wins https://t.co/nCHrrqUJmg https://t.co/6bt3y5LF3V</p>
-      <p class="zh">保护通用技术不被垄断俘获，每个美国人都会受益 https://t.co/nCHrrqUJmg https://t.co/6bt3y5LF3V</p>
-      <div class="link"><a href="https://x.com/garrytan/status/2131531718616400305" target="_blank">x.com/garrytan/status/2131531718616400305</a></div>
+      <div class="en">Using Astra 6.3 to fix every project I am working on simultaneously is way more fun than even a Saturday playing GTA6</div>
+      <div class="zh">用 Astra 6.3 同时修好我手上所有在做的项目，比周六打《GTA6》还好玩。</div>
+      <a class="link" href="https://x.com/garrytan/status/2131933774892118036" target="_blank" rel="noopener">查看原推 →</a>
     </div>
 
     <div class="tweet">
-      <p class="en">ghardwarestack is coming :-)</p>
-      <p class="zh">ghardwarestack 要来了 :-)</p>
-      <div class="link"><a href="https://x.com/garrytan/status/2131531131057213619" target="_blank">x.com/garrytan/status/2131531131057213619</a></div>
+      <div class="en">New goals and objectives unlocked https://t.co/tngoLxsGWB</div>
+      <div class="zh">解锁了新的目标与任务。</div>
+      <a class="link" href="https://x.com/garrytan/status/2131863228859011305" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+
+    <div class="tweet">
+      <div class="en">Something worth considering. The model itself is just the core engine of superintelligence.
+
+There is still magic in wiring up the mechanisms around it https://t.co/QO6hRBU6v4</div>
+      <div class="zh">有件事值得思考：模型本身只是超级智能的核心引擎。
+
+把围绕它的各种机制连接起来，依然充满魔力。</div>
+      <a class="link" href="https://x.com/garrytan/status/2131862450823905352" target="_blank" rel="noopener">查看原推 →</a>
     </div>
   </article>
 
   <!-- Matt Turck -->
   <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Matt Turck</span>
-      <span class="builder-handle">@mattturck</span>
-    </div>
-    <div class="builder-bio">@FirstMarkCap 投资人 · 主持 MAD Podcast · 组织 Data Driven NYC · 作者 MAD Landscape</div>
-
-    <div class="tweet">
-      <p class="en">New level of success in tech unlocked: are you even adorable https://t.co/lIRnTYoFZU</p>
-      <p class="zh">解锁科技圈新等级的成功：你够不够可爱 https://t.co/lIRnTYoFZU</p>
-      <div class="link"><a href="https://x.com/mattturck/status/2131484834409111726" target="_blank">x.com/mattturck/status/2131484834409111726</a></div>
-    </div>
-  </article>
-
-  <!-- Zara Zhang -->
-  <article class="card">
-    <div class="builder-head">
-      <span class="builder-name">Zara Zhang</span>
-      <span class="builder-handle">@zarazhangrui</span>
-    </div>
-    <div class="builder-bio">Builder · 哈佛'17 · Instagram: https://t.co/aJqTEMrL2L · YouTube: https://t.co/8xzbGWtf6w · GitHub: https://t.co/KCuEajezl</div>
-
-    <div class="tweet">
-      <p class="en">latest exploration for personal website https://t.co/CyhNn0R99G</p>
-      <p class="zh">个人网站的最新探索 https://t.co/CyhNn0R99G</p>
-      <div class="link"><a href="https://x.com/zarazhangrui/status/2131510289493622913" target="_blank">x.com/zarazhangrui/status/2131510289493622913</a></div>
+      <div class="builder-name">Matt Turck<span class="builder-handle">@mattturck</span></div>
+      <div class="builder-bio">@FirstMarkCap 风投 · MAD 播客主理人 · Data Driven NYC 组织者 · MAD Landscape 作者</div>
     </div>
 
     <div class="tweet">
-      <p class="en">AI is turning everyone into sameness
-
-People need a better way to express their individuality and taste https://t.co/DNKiNgWY8S</p>
-      <p class="zh">AI 正把每个人变得千篇一律。
-
-人们需要更好的方式来表达自己的个性与品味 https://t.co/DNKiNgWY8S</p>
-      <div class="link"><a href="https://x.com/zarazhangrui/status/2131493777907003718" target="_blank">x.com/zarazhangrui/status/2131493777907003718</a></div>
+      <div class="en">Years of hot takes on X only to get mogged in one day by an account named Dario Amodei’s Horse</div>
+      <div class="zh">在 X 上发了这么多年犀利观点，结果被一个叫「Dario Amodei 的马」的账号一天之内全面碾压。</div>
+      <a class="link" href="https://x.com/mattturck/status/2131861031291125829" target="_blank" rel="noopener">查看原推 →</a>
     </div>
   </article>
 
   <!-- Nikunj Kothari -->
   <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Nikunj Kothari</span>
-      <span class="builder-handle">@nikunj</span>
+      <div class="builder-name">Nikunj Kothari<span class="builder-handle">@nikunj</span></div>
+      <div class="builder-bio">@fpvventures 合伙人——投资种子轮/A 轮。此前是 @meter、@opendoor、@atlassian 等公司的早期成员。爱 @shimoleej</div>
     </div>
-    <div class="builder-bio">@fpvventures 合伙人 · 投资种子轮/A 轮 · 此前在 @meter、@opendoor、@atlassian 等担任早期员工 · 爱 @shimoleej</div>
 
     <div class="tweet">
-      <p class="en">I'm excited for 6.3 Astra but @OpenAI what in the model picker is going on here..
+      <div class="en">Every year when we come home, Mom plans a new themed celebration for us..
 
-What's default vs latest vs 6.3 Astra?
+This year the theme was cars in celebration of my son’s sheer obsession with all types of cars. Previous years has been everything from “ship” captains, rose petals when I landed on my flower themed wedding, princesses/ms rachel for my daughter and countless more.
 
-Even someone like me that spends 3 hours+ a day on models, I can no longer understand what to use for what https://t.co/S4lyoRsibN</p>
-      <p class="zh">我对 6.3 Astra 很兴奋，但 @OpenAI，这个模型选择器到底是怎么回事……
+Every year we tell them we’ll take a taxi to come home since all international flights typically arrive 1-4 am local time.
 
-默认版、最新版、6.3 Astra 都是什么关系？
+Every year Dad politely demurs and still shows up with the brightest smile even though he has barely slept at night (our flight landed early at 1 am this time). His grandkids, 5 and 2, run to him and can’t wait to tell him all about the flight and how excited they are to be home. And now my mother in law and brother in law also show up to take the kids home.
 
-连我这种每天花 3 个多小时泡在模型上的人，都搞不清该用哪个来做什么了 https://t.co/S4lyoRsibN</p>
-      <div class="link"><a href="https://x.com/nikunj/status/2131605451796275568" target="_blank">x.com/nikunj/status/2131605451796275568</a></div>
+And finally when we get home, my grandparents are usually up to welcome us and feed their great grand kids. Age is not their friend but their warmth is boundless. And of course always chiding us for not feeding our kids enough
+
+Not sure what I did to deserve such wonderful elders, but grateful to have them all. It’s never about how much they do but the sheer thoughtfulness of it all. I didn’t realize their value till I had my own kids and frankly still take them for granted. But if this resonates, hug them often and then tell them you love them!</div>
+      <div class="zh">每年我们回家，妈妈都会为我们策划一个新的主题庆祝。
+
+今年的主题是汽车，为了庆祝我儿子对各种汽车的痴迷。往年有过「船长」主题、我落地时花瓣铺路（那是我以花为主题的婚礼）、给女儿的公主／Ms Rachel 主题，还有数不清的其他花样。
+
+每年我们都跟他们说会打车回家，因为国际航班通常都是当地时间凌晨 1 到 4 点落地。
+
+每年爸爸都客气地拒绝，然后依然带着最灿烂的笑容出现，哪怕他几乎没怎么睡（这次航班凌晨 1 点就落地了）。他 5 岁和 2 岁的孙辈跑向他，迫不及待地讲飞机上的事，讲他们有多开心回到家。现在我的岳母和小舅子也会来接孩子回家。
+
+最后到家时，我的祖父母通常还醒着迎接我们，给曾孙们喂吃的。岁月不饶人，但他们的温暖无边无际。当然，他们也总会数落我们没把孩子喂饱。
+
+不知道我做了什么才配得上这么好的长辈，但我心怀感激。重要的从来不是他们做了多少，而是那份纯粹的心意。直到自己有了孩子，我才意识到他们的价值，说实话至今仍会把他们当作理所当然。如果这段话让你有共鸣，就多抱抱他们，然后告诉他们你爱他们！</div>
+      <a class="link" href="https://x.com/nikunj/status/2131925572175433783" target="_blank" rel="noopener">查看原推 →</a>
     </div>
-  </article>
-
-  <!-- Peter Steinberger -->
-  <article class="card">
-    <div class="builder-head">
-      <span class="builder-name">Peter Steinberger</span>
-      <span class="builder-handle">@steipete</span>
-    </div>
-    <div class="builder-bio">多智能体风流「龙虾之父」 · 退休归来折腾 AI，帮一只龙虾接管世界 · @OpenClaw</div>
 
     <div class="tweet">
-      <p class="en">persistent reasoning is way better than /goal https://t.co/0QJFL2oLM5</p>
-      <p class="zh">持久推理远比 /goal 好用 https://t.co/0QJFL2oLM5</p>
-      <div class="link"><a href="https://x.com/steipete/status/2131510053069087090" target="_blank">x.com/steipete/status/2131510053069087090</a></div>
+      <div class="en">I came home after 18 months, and this was the first time I could unleash all the latest models at my parent's house.
+
+In just an hour, it was able to..
+
+&gt; spot a dead ethernet cable that was hobbling the internet, and boosted speed by 3x. updated all the network settings to ensure it's optimized for the devices.
+
+&gt; unbloated both the living TV and parents TV and made its UX far far better
+
+&gt; custom built a security camera app that is far superior than the random junk the consultant put it up (also easy to port to a mobile app)
+
+All with a literal "claude look at the network, look up all my twitter bookmarks and fix please"
+
+Next step, looking all the subs my parents are paying for and seeing if they can haggle. That is the true test.
+
+What a wonderful world</div>
+      <div class="zh">我时隔 18 个月回家，这是第一次能在父母家把最新的模型全部放出来用。
+
+仅仅一个小时，它就做到了……
+
+&gt; 找出一根拖慢网速的坏掉的网线，把速度提升了 3 倍，并更新了所有网络设置，确保针对设备做了优化。
+
+&gt; 给客厅电视和父母房间的电视都做了去臃肿处理，用户体验好了太多太多。
+
+&gt; 定制开发了一个安防摄像头应用，比之前顾问装的那堆乱七八糟的东西强太多（而且很容易移植成手机 App）。
+
+全都靠一句「claude，看看网络，翻翻我所有的推特收藏，然后帮我修一下」。
+
+下一步，查清我父母正在付的每一项订阅，看看能不能砍价。那才是真正的考验。
+
+多美好的世界。</div>
+      <a class="link" href="https://x.com/nikunj/status/2131728344714772732" target="_blank" rel="noopener">查看原推 →</a>
     </div>
   </article>
 
   <!-- Dan Shipper -->
   <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Dan Shipper</span>
-      <span class="builder-handle">@danshipper</span>
-    </div>
-    <div class="builder-bio">@every CEO · 让你保持在 AI 前沿的唯一订阅</div>
-
-    <div class="tweet">
-      <p class="en">Astra 6.3 seems to have more casual and relatable writing patterns than 6.2 and every other frontier model
-
-it tends to use "you" and talk about concrete things in the world much more than other models: https://t.co/6NKDicvDYb</p>
-      <p class="zh">Astra 6.3 的写作风格似乎比 6.2 以及其他所有前沿模型都更随性、更有共鸣。
-
-它更倾向于用「你」，并且比其他模型更多地谈论现实世界里的具体事物：https://t.co/6NKDicvDYb</p>
-      <div class="link"><a href="https://x.com/danshipper/status/2131471281119977977" target="_blank">x.com/danshipper/status/2131471281119977977</a></div>
+      <div class="builder-name">Dan Shipper<span class="builder-handle">@danshipper</span></div>
+      <div class="builder-bio">@every CEO | 让你紧跟 AI 前沿的唯一订阅</div>
     </div>
 
     <div class="tweet">
-      <p class="en">here's how Astra 6.3 writes vs other frontier models
-
-each line is a sentence as long as its word count, when a new sentence starts the line turns right. grey is meta commentary
-
-you can see astra has short sentences and short answers. its concision is its strenght and its weakness
-
-you can also see why people love Neon—its shapes are just fresh:</p>
-      <p class="zh">这是 Astra 6.3 与其他前沿模型写作方式的对比。
-
-每一行的长度等于其词数，新句子开始时线条向右转。灰色部分是元评论。
-
-你能看到 Astra 的句子短、回答也短。它的简洁既是优势也是弱点。
-
-你也能看出为什么大家喜欢 Neon——它的形状就是很新鲜：</p>
-      <div class="link"><a href="https://x.com/danshipper/status/2131471022029160857" target="_blank">x.com/danshipper/status/2131471022029160857</a></div>
+      <div class="en">see the full writeup on the @every frontier feed: https://t.co/4xsreOvWuq</div>
+      <div class="zh">完整报告见 @every 的 frontier 频道。</div>
+      <a class="link" href="https://x.com/danshipper/status/2131884080262238450" target="_blank" rel="noopener">查看原推 →</a>
     </div>
 
     <div class="tweet">
-      <p class="en">really interesting perspective on Astra 6.3 from Katie: https://t.co/NdWotjyv9f</p>
-      <p class="zh">Katie 对 Astra 6.3 的观点非常有意思：https://t.co/NdWotjyv9f</p>
-      <div class="link"><a href="https://x.com/danshipper/status/2131469106389905879" target="_blank">x.com/danshipper/status/2131469106389905879</a></div>
+      <div class="en">see the full experiment writeup on the @every frontier feed: https://t.co/PqUtuPDOZF</div>
+      <div class="zh">完整实验报告见 @every 的 frontier 频道。</div>
+      <a class="link" href="https://x.com/danshipper/status/2131883963006468135" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+
+    <div class="tweet">
+      <div class="en">GPT-6.3 Astra's Persistent mode visualized:
+
+This is Astra 6.3 doing the same task (a rewrite of a vibe-coded slop codebase) on high vs. xhigh vs. persistent https://t.co/7JUJXepkhY</div>
+      <div class="zh">GPT-6.3 Astra 的 Persistent 模式可视化：
+
+这是 Astra 6.3 在 high、xhigh、persistent 三档下执行同一任务（重写一个靠「感觉编程」堆出来的烂代码库）的对比。</div>
+      <a class="link" href="https://x.com/danshipper/status/2131880392089075846" target="_blank" rel="noopener">查看原推 →</a>
+    </div>
+  </article>
+
+  <!-- Aditya Agarwal -->
+  <article class="card">
+    <div class="builder-head">
+      <div class="builder-name">Aditya Agarwal<span class="builder-handle">@adityaag</span></div>
+      <div class="builder-bio">@SPC 普通合伙人，@Bevel_Health 联合创始人 | 曾任 @facebook 早期工程师、@Dropbox CTO、@Flipkart 董事 | 乐观主义者，建设者</div>
+    </div>
+
+    <div class="tweet">
+      <div class="en">Super informative report:
+https://t.co/E3Z6QY1KuC
+
+One takeaway: Open Models get used, Closed Models get paid.</div>
+      <div class="zh">一份信息量极大的报告。
+
+一个结论：开放模型被使用，闭源模型被付费。</div>
+      <a class="link" href="https://x.com/adityaag/status/2131796031075680326" target="_blank" rel="noopener">查看原推 →</a>
     </div>
   </article>
 
   <!-- Sam Altman -->
   <article class="card">
     <div class="builder-head">
-      <span class="builder-name">Sam Altman</span>
-      <span class="builder-handle">@sama</span>
-    </div>
-    <div class="builder-bio">OpenAI 的使命是确保 AGI 惠及全人类</div>
-
-    <div class="tweet">
-      <p class="en">check out its wave simulation lol
-
-https://t.co/B9xYkTdpug</p>
-      <p class="zh">看看它的波浪模拟，哈哈
-
-https://t.co/B9xYkTdpug</p>
-      <div class="link"><a href="https://x.com/sama/status/2131570395572842785" target="_blank">x.com/sama/status/2131570395572842785</a></div>
+      <div class="builder-name">Sam Altman<span class="builder-handle">@sama</span></div>
+      <div class="builder-bio">OpenAI 的使命是确保 AGI 造福全人类</div>
     </div>
 
     <div class="tweet">
-      <p class="en">GPT-5.2 launched a year ago today
-</p>
-      <p class="zh">GPT-5.2 于一年前的今天发布
-</p>
-      <div class="link"><a href="https://x.com/sama/status/2131569901655429287" target="_blank">x.com/sama/status/2131569901655429287</a></div>
+      <div class="en">6.3 Astra can create complex software systems, discover new math, automate big chunks of boring work, control robots, and
+
+it can even order you a lobster salad</div>
+      <div class="zh">6.3 Astra 能构建复杂的软件系统、发现新的数学、自动化大量枯燥工作、控制机器人，而且
+
+它甚至能帮你点一份龙虾沙拉。</div>
+      <a class="link" href="https://x.com/sama/status/2131870791688175710" target="_blank" rel="noopener">查看原推 →</a>
     </div>
 
     <div class="tweet">
-      <p class="en">i love to see this https://t.co/RRkc0cm1sl</p>
-      <p class="zh">我很喜欢看到这个 https://t.co/RRkc0cm1sl</p>
-      <div class="link"><a href="https://x.com/sama/status/2131546209353634026" target="_blank">x.com/sama/status/2131546209353634026</a></div>
+      <div class="en">enjoy! https://t.co/kCnBXPhdu2</div>
+      <div class="zh">好好享受吧！</div>
+      <a class="link" href="https://x.com/sama/status/2131815797458923800" target="_blank" rel="noopener">查看原推 →</a>
     </div>
   </article>
 
   <!-- Podcast -->
   <h2 class="section-title">播客</h2>
-  <article class="card podcast">
-    <div class="pod-name">The MAD Podcast with Matt Turck</div>
-    <h3 class="pod-title">Every Piece of Software Will Need to Be Rewritten | Matan Grinberg (Factory)</h3>
-    <p class="pod-title-zh">每一款软件都将需要被重写 | 对话 Matan Grinberg（Factory）</p>
-    <ul>
-      <li>
-        <p class="en">Every piece of software will need to be rewritten for the agentic era.</p>
-        <p class="zh">每一款软件都将需要为智能体时代而重写。</p>
-      </li>
-      <li>
-        <p class="en">Coding agents are reshaping how enterprises build and maintain internal software.</p>
-        <p class="zh">编程智能体正在重塑企业构建与维护内部软件的方式。</p>
-      </li>
-      <li>
-        <p class="en">The gap between model capability and real-world deployment is closing fast.</p>
-        <p class="zh">模型能力与现实部署之间的差距正在迅速缩小。</p>
-      </li>
-      <li>
-        <p class="en">Software factories and multi-agent orchestration are the next frontier for developer tooling.</p>
-        <p class="zh">软件工厂与多智能体编排，是开发者工具的下一个前沿。</p>
-      </li>
-    </ul>
-    <div class="link"><a href="https://www.youtube.com/@DataDrivenNYC/videos" target="_blank">youtube.com/@DataDrivenNYC/videos</a></div>
+  <article class="card">
+    <div class="podcast-name">No Priors</div>
+    <div class="podcast-title">
+      How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI
+      <span class="zh">Devin 如何在两年内做到 13 亿美元：Cognition CEO Scott Wu 谈智能体 AI</span>
+    </div>
+    <a class="podcast-link" href="https://www.youtube.com/watch?v=K-7ml6dpVJo" target="_blank" rel="noopener">https://www.youtube.com/watch?v=K-7ml6dpVJo</a>
   </article>
 
   <footer>
